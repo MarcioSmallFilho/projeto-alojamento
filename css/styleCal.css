@@ -69,6 +69,54 @@ h1{
   height: 2px; /* Espessura da linha */
   background-color: var(--cor-3); /* Cor da linha */
 }
+
+.stars {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+
+.stars input {
+  display: none;
+}
+
+/* cada label é meia estrela */
+.stars label {
+  position: relative;
+  display: inline-block;
+  width: 1.1rem;
+  height: 2.2rem;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.stars label::before {
+  content: "★";
+  position: absolute;
+  top: 0;
+  width: 2.2rem;
+  font-size: 2.2rem;
+  line-height: 2.2rem;
+  text-align: center;
+  color: #bbb;
+}
+
+/* meia estrela da esquerda (x.5): mostra a metade esquerda */
+.stars label.meia::before {
+  left: 0;
+}
+
+/* meia estrela da direita (inteiro): mostra a metade direita */
+.stars label.inteira::before {
+  left: -1.1rem;
+}
+
+.stars input:checked ~ label::before,
+.stars label:hover::before,
+.stars label:hover ~ label::before {
+  color: #f5b301;
+}
+
 .fc-day{  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   font-weight: bolder;}
 

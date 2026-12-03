@@ -246,7 +246,36 @@ $valor = $valor[0];
                 </div>
             </div>
             
-            
+            <div class="conteudoA">
+                <h1>Avaliações</h1>
+                <div class="avaliacao">
+                    <form id="f">
+                        <h1>Enviar avaliação</h1>
+
+                        <p>Nota</p>
+                        <div class="stars">
+                            <input type="radio" name="nota" id="s10" value="5"><label for="s10" class="inteira" title="5"></label>
+                            <input type="radio" name="nota" id="s9" value="4.5"><label for="s9" class="meia" title="4.5"></label>
+                            <input type="radio" name="nota" id="s8" value="4"><label for="s8" class="inteira" title="4"></label>
+                            <input type="radio" name="nota" id="s7" value="3.5"><label for="s7" class="meia" title="3.5"></label>
+                            <input type="radio" name="nota" id="s6" value="3"><label for="s6" class="inteira" title="3"></label>
+                            <input type="radio" name="nota" id="s5" value="2.5"><label for="s5" class="meia" title="2.5"></label>
+                            <input type="radio" name="nota" id="s4" value="2"><label for="s4" class="inteira" title="2"></label>
+                            <input type="radio" name="nota" id="s3" value="1.5"><label for="s3" class="meia" title="1.5"></label>
+                            <input type="radio" name="nota" id="s2" value="1"><label for="s2" class="inteira" title="1"></label>
+                            <input type="radio" name="nota" id="s1" value="0.5"><label for="s1" class="meia" title="0.5"></label>
+                        </div>
+
+                        <p>
+                            <label for="texto">Comentário</label><br>
+                            <textarea id="texto" rows="6" cols="40"></textarea>
+                        </p>
+
+                        <button type="submit">Enviar</button>
+                        <p id="msg"></p>
+                    </form>
+                </div>
+            </div>
 
         </div>
         <footer>
