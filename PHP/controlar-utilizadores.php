@@ -72,18 +72,38 @@
     if(isset($users) and !empty($users)){
         foreach($users as $user){
             if ($user['ban'] == 1){
-            echo "<div class='msg ban'>(" . $user['dataCriacao'] . ") ". $user['nomeUtilizador'] .": ";
+            echo "<div class='msg ban'>(" . $user['dataCriacao'] . ")(". $user['emailUtilizador'] . ") " . $user['nomeUtilizador'] . ": ";
             }else{
-            echo "<div class='msg'>(" . $user['dataCriacao'] . ") ". $user['nomeUtilizador'] .": "; }
+            echo "<div class='msg'>(" . $user['dataCriacao'] . ")(". $user['emailUtilizador'] . ") " . $user['nomeUtilizador'] . ": "; }
             if($user['ban']){
                 echo "<a href='../PHP/responderBan.php?request=0&cod=".$user['codUtilizador']."'>Desbanir</a>";
             }else{
                 echo "<a href='../PHP/responderBan.php?request=1&cod=".$user['codUtilizador']."'>Banir</a>";
             }
-            echo "</div>";
+            echo " <a href='paginaadmin.php?secao=users&msg=1&cod=".$user['codUtilizador']."'>Enviar Mensagem</a> </div>";
         }
     }else{
         echo "<div class='msg'>Nenhum Utilizador...</div>";
     }
     echo '</div>';
+
+    if (isset($_GET['msg']) AND !empty($_GET['msg'])) {
+        $codigo = $_GET['cod'];
+        $nomeUtilizador = SELECT($pdo,'SELECT nomeUtilizador FROM Utilizador WHERE codUtilizador = :cod', [":cod" => $codigo])[0]['nomeUtilizador'];
+        echo '
+        <div class="formulario">
+            <h2>Enviar Mensagem</h2>
+            <form action="../PHP/responderMsg.php" method="GET" class="formulario">
+
+            <input type="hidden" name="cod" value="'.$codigo.'">
+            <input type="hidden" name="TipoMsg" value="E">
+
+            <label for="titulo">Mensagem para <b>'. $nomeUtilizador .'</b>:</label>
+            <textarea name="msg" placeholder="Escreva uma mensagem..." required></textarea>
+
+            <button type="submit">Enviar</button>
+
+            </form>
+        </div>';       
+    }
 ?>

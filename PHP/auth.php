@@ -1,12 +1,14 @@
 <?php
 
 require_once 'C:/xampp/database.php';
+require_once '../enviar.php';
 
 const COOKIE_TOKEN    = 'remember_me';
 const TOKEN_DIAS      = 30;
 const URL_LOGIN       = '../paginas/login.php';
 const URL_LOGOUT      = '../PHP/logout.php';
 const URL_INICIO      = '../paginas/index.php'; // ajuste para a sua página inicial
+const Email           = 'smallmarcio48@gmail.com';
 
 //Variavel Temporaria para identificação do Alojamento
  $codAlojamento = 2;
@@ -302,6 +304,28 @@ function mostrarResumo($checkin='-', $checkout='-', $nnoites='-', $adultos='-', 
                     </div>
                 </div>
             </div>";
+}
+
+function responderMsg($pdo, $codUtilizador, $codMsg, $msg) {
+    $utilizadorMsg = SELECT($pdo, "SELECT nomeUtilizador,emailUtilizador,mensagem FROM Utilizador AS u INNER JOIN contacto AS c ON u.codUtilizador = c.codUtilizador WHERE c.codUtilizador = :cod AND codMensagem = :codMsg", [':cod' => $codUtilizador, ':codMsg' => $codMsg])[0];
+
+    if (!empty($msg)){
+        $msg = '<p>Resposta para o utilizador: <b>' . $utilizadorMsg['nomeUtilizador'] . '</b> para a mensagem: <b>"' . $utilizadorMsg['mensagem'] . '"</b><br>' . "<p><b>Resposta:</b>" . $msg . "</p>";
+        enviarEmail([Email, 'Proprietario'], $utilizadorMsg['emailUtilizador'], 'Resposta', $msg);
+    }else{
+        return 'Não foi possivel fazer essa operação';
+    }
+}
+
+function mandarMsg($pdo, $codUtilizador, $msg) {
+    $utilizador = SELECT($pdo, "SELECT nomeUtilizador,emailUtilizador FROM Utilizador WHERE codUtilizador = :cod", [':cod' => $codUtilizador])[0];
+
+    if (!empty($msg)){
+        $msg = '<p>Mensagem enviada para o utilizador: <b>' . $utilizador['nomeUtilizador'] . '</b><br>' . "<p>" . $msg . "</p>";
+        enviarEmail([Email, 'Proprietario'], $utilizador['emailUtilizador'], 'Mensagem Enviada', $msg);
+    }else{
+        return 'Não foi possivel fazer essa operação';
+    }
 }
 
 

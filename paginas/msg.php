@@ -33,13 +33,36 @@
     if(!empty($mensagens)){
         foreach($mensagens as $msg){
             if ($msg['ban'] == 1){
-                echo "<div class='msg ban'>(" . $msg['dataEnvio'] . ") ". $msg['nomeUtilizador'] .": ". $msg['mensagem'] . "<a href='../PHP/responderBan.php?request=0&cod=".$msg['codUtilizador']."'>Desbanir</a></div>";
+                echo "<div class='msg ban'>(" . $msg['dataEnvio'] . ") ". $msg['nomeUtilizador'] .": ". $msg['mensagem'] . " | <a href='../PHP/responderBan.php?request=0&cod=".$msg['codUtilizador']."'>Desbanir</a> | <a href='paginaadmin.php?secao=msg&msg=RMsg&cod=".$msg['codUtilizador']."&codMsg=".$msg['codMensagem']."'>Responder</a> |</div>";
             }else{
-                echo "<div class='msg'>(" . $msg['dataEnvio'] . ") ". $msg['nomeUtilizador'] .": ". $msg['mensagem'] . "<a href='../PHP/responderBan.php?request=1&cod=".$msg['codUtilizador']."'>Banir</a></div>";
+                echo "<div class='msg'>(" . $msg['dataEnvio'] . ") ". $msg['nomeUtilizador'] .": ". $msg['mensagem'] . " | <a href='../PHP/responderBan.php?request=1&cod=".$msg['codUtilizador']."'>Banir</a> | <a href='paginaadmin.php?secao=msg&msg=RMsg&cod=".$msg['codUtilizador']."&codMsg=".$msg['codMensagem']."'>Responder</a> |</div>";
             }
         }
     }else{
         echo "<div class='msg'>Nenhuma mensagem...</div>";
     }
     echo '</div>';
+
+    
+    if (isset($_GET['msg']) AND !empty($_GET['msg'])) {
+        $codigo = $_GET['cod'];
+        $codigoMsg = $_GET['codMsg'];
+        $nomeUtilizador = SELECT($pdo,'SELECT nomeUtilizador FROM Utilizador WHERE codUtilizador = :cod', [":cod" => $codigo])[0]['nomeUtilizador'];
+        echo '
+        <div class="formulario">
+            <h2>Enviar Resposta</h2>
+            <form action="../PHP/responderMsg.php" method="GET" class="formulario">
+
+            <input type="hidden" name="cod" value="'.$codigo.'">
+            <input type="hidden" name="codMsg" value="'.$codigoMsg.'">
+            <input type="hidden" name="TipoMsg" value="R">
+
+            <label for="titulo">Resposta para <b>'. $nomeUtilizador .'</b>:</label>
+            <textarea name="msg" placeholder="Escreva uma resposta..." required></textarea>
+
+            <button type="submit">Enviar</button>
+
+            </form>
+        </div>';       
+    }
 ?>

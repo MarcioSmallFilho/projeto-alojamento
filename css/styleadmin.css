@@ -73,9 +73,12 @@ form.formulario{
     background-color: color-mix(in srgb, white, black 5%);
     display: flex;
     flex-direction: column;
+    border: solid 2px color-mix(in srgb, white, black 25%);
+    border-top: none;
 }
 
 .formulario h2{
+    border-start-start-radius: 15px;
     background-color: darkcyan;
     padding: 15px;
     text-align: center;
@@ -88,13 +91,20 @@ form.formulario{
     align-self: center;
 }
 
+.formulario textarea{
+    resize: none;
+    height: 100px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
 div.formulario {
     width: 20%;
+    margin: 8px
 }
 
 .formularios {
     display: flex;
-    gap: 15px;
 }
 
 .mensagem {
