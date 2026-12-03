@@ -58,7 +58,7 @@ if (realpath($_SERVER['SCRIPT_FILENAME']) === realpath(__FILE__)) {
           ON reserva.codUtilizador = utilizador.codUtilizador
           inner join alojamento 
           ON reserva.codAlojamento = alojamento.codAlojamento
-          WHERE checkOut > :hoje and reserva.codAlojamento = :cod AND (estadoReserva = :state OR :state = 'Todos')
+          WHERE checkIn > :hoje and reserva.codAlojamento = :cod AND (estadoReserva = :state OR :state = 'Todos')
           ORDER BY dataReserva DESC
           LIMIT $limite
       ";
