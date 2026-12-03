@@ -122,7 +122,7 @@ function exigirLogin(PDO $pdo, $source = ''): void
         if(isset($ban)){
             $ban = $ban[0];
             if ($ban['ban'] == True){
-                header('Location: ../404.html');
+                header('Location: ../banido.html');
                 exit();
             }
         }
