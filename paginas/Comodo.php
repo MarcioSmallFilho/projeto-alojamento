@@ -2,7 +2,7 @@
     $semImagem     = '../imagens/imagens/sem-imagem.svg'; // usada quando falta a associação
     require_once "../PHP/auth.php";
     $pdo = ConnectDB();
-    $codComodo = 1;
+    $codComodo = $_GET['comodo'];
     $comodo = SELECT($pdo, "select * from comodo where codComodo = $codComodo")[0];
 ?>
 <!DOCTYPE html>
@@ -16,15 +16,15 @@
     <meta property="og:type" content="website">
     <link rel="icon" href="<?= $semImagem ?>" data-secao="Logo" data-pos="0">
     <link rel="stylesheet" href="../css/styleconfig.css">
-    <link rel="stylesheet" href="../css/styleQua.css">
+    <link rel="stylesheet" href="../css/styleQuaII.css">
     <script src="../script/script.js" defer></script>
     <script src="../script/ampliarimgscript.js" defer></script>
     <script src="../script/imagens-dinamicas.js" defer></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <title>Quarto I | Oasis Dune</title>
+    <title><?= $comodo['nomeComodo'] ?> | Oasis Dune</title>
 </head>
 <body data-alojamento="<?= (int) $codAlojamento ?>" data-sem-imagem="<?= $semImagem ?>">
-    <div class="fundo-fixo" data-secao="Quarto I" data-pos="0" data-fundo style="background-image: url('<?= $semImagem ?>');"></div>
+    <div class="fundo-fixo" data-secao="<?= $comodo['nomeComodo'] ?>" data-pos="0" data-fundo style="background-image: url('<?= $semImagem ?>');"></div>
 
     <div class="conteudo-site">
         <header>
@@ -85,10 +85,10 @@
             <h1>Galeria</h1>
             <div class="areaImg">
                 <?php
-                    $imagens = SELECT($pdo, 'SELECT ordem FROM imagemassociacao WHERE idSecao = :idsecao;', ['idsecao' => 3]);
+                    $imagens = SELECT($pdo, 'SELECT ordem FROM imagemassociacao AS i INNER JOIN secao AS s ON s.idSecao = i.idSecao WHERE s.nomeSecao = :nomeSecao;', ['nomeSecao' => $comodo['nomeComodo']]);
 
                     for ( $x = 0; $x < count($imagens); $x++ ) {
-                        echo "<img src=\"<?= $semImagem ?>\" data-secao=\"Quarto I\" data-pos=\"$x\" alt=\"Quarto I\" loading=\"lazy\">";
+                        echo "<img src=\"<?= $semImagem ?>\" data-secao=\"". $comodo['nomeComodo'] ."\" data-pos=\"$x\" alt=\"". $comodo['nomeComodo'] ."\" loading=\"lazy\">";
                     }
                 ?>                
             </div>  
