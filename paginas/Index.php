@@ -79,9 +79,13 @@
             <h1>Quartos</h1>
             <p>Simplicidade e conforto para uma noite sem preocupações.</p>
             <div class="cards">
-                <div class="card1" data-secao="Quarto I" data-pos="0" data-fundo style="background-image: url('<?= $semImagem ?>');"><div>Quarto I<button class="btn-card" onclick="goto('QuartoI.php')">Saber Mais</button></div></div>
-                <div class="card2" data-secao="Quarto II" data-pos="0" data-fundo style="background-image: url('<?= $semImagem ?>');"><div>Quarto II<button class="btn-card" onclick="goto('QuartoII.php')">Saber Mais</button></div></div>
-                <div class="card3" data-secao="Sala de estar" data-pos="0" data-fundo style="background-image: url('<?= $semImagem ?>');"><div>Sala de estar <button class="btn-card" onclick="goto('saladeestar.php')">Saber Mais</button></div></div>
+                <?php 
+                    $comodidades = SELECT($pdo, 'SELECT nomeComodo,codComodo FROM comodo WHERE codAlojamento = :codAloj', [':codAloj' => $codAlojamento]);
+
+                    foreach ($comodidades as $comodidade) {
+                        echo '<div class="card1" data-secao="'.$comodidade['nomeComodo'].'" data-pos="0" data-fundo style="background-image: url(\'<?= $semImagem ?>\');"><div>'.$comodidade['nomeComodo'].'<button class="btn-card" onclick="goto(\'Comodo.php?comodo='.$comodidade['codComodo'].'\')">Saber Mais</button></div></div>'; 
+                    }
+                ?>
             </div>
         </div>
         <div class="conteudoC">

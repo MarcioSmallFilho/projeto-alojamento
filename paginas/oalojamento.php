@@ -100,29 +100,20 @@
             <h1>Onde irá dormir</h1>
             <p>Um lugar para descansar</p>
             <div class="areaCartas">
-                <div class="cartaQuarto">
-                    <img src="<?= $semImagem ?>" data-secao="Quarto I" data-pos="0" alt="Quarto I" loading="lazy">
-                    <div>
-                        <h3>Quarto I</h3>
-                        <input type="button" value="Ver Mais" class="but-carta" onclick="goto('QuartoI.php')">
-                    </div>
-                </div>
+                <?php 
+                    $comodidades = SELECT($pdo, 'SELECT nomeComodo,codComodo FROM comodo WHERE codAlojamento = :codAloj', [':codAloj' => $codAlojamento]);
 
-                <div class="cartaQuarto">
-                    <img src="<?= $semImagem ?>" data-secao="Quarto II" data-pos="0" alt="Quarto II" loading="lazy">
-                    <div>
-                        <h3>Quarto II</h3>
-                        <input type="button" value="Ver Mais" class="but-carta" onclick="goto('QuartoII.php')">
-                    </div>
-                </div>
-
-                <div class="cartaQuarto">
-                    <img src="<?= $semImagem ?>" data-secao="Sala de estar" data-pos="0" alt="Sala de estar" loading="lazy">
-                    <div>
-                        <h3>Sala de estar</h3>
-                        <input type="button" value="Ver Mais" class="but-carta" onclick="goto('saladeestar.php')">
-                    </div>
-                </div>
+                    foreach ($comodidades as $comodidade) {
+                        echo '
+                        <div class="cartaQuarto">
+                            <img src="<?= $semImagem ?>" data-secao="'.$comodidade['nomeComodo'].'" data-pos="0" alt="'.$comodidade['nomeComodo'].'" loading="lazy">
+                            <div>
+                                <h3>'.$comodidade['nomeComodo'].'</h3>
+                                <input type="button" value="Ver Mais" class="but-carta" onclick="goto(\'Comodo.php?comodo='.$comodidade['codComodo'].'\')">
+                            </div>
+                        </div>'; 
+                    }
+                ?>
             </div>
         </div>
 

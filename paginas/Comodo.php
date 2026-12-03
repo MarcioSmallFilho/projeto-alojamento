@@ -2,15 +2,17 @@
     $semImagem     = '../imagens/imagens/sem-imagem.svg'; // usada quando falta a associação
     require_once "../PHP/auth.php";
     $pdo = ConnectDB();
+    $codComodo = $_GET['comodo'];
+    $comodo = SELECT($pdo, "select * from comodo where codComodo = $codComodo")[0];
 ?>
 <!DOCTYPE html>
 <html lang="pt-pt">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Quarto II do Oasis Dune: espaçoso, com ar condicionado, varanda privativa com vista mar e acesso a closet.">
-    <meta property="og:title" content="Quarto II | Oasis Dune">
-    <meta property="og:description" content="Quarto II do Oasis Dune: espaçoso, com ar condicionado, varanda privativa com vista mar e acesso a closet.">
+    <meta name="description" content="Quarto I do Oasis Dune: cama de casal, ar condicionado, acesso a closet e roupa de cama de elevada qualidade.">
+    <meta property="og:title" content="Quarto I | Oasis Dune">
+    <meta property="og:description" content="Quarto I do Oasis Dune: cama de casal, ar condicionado, acesso a closet e roupa de cama de elevada qualidade.">
     <meta property="og:type" content="website">
     <link rel="icon" href="<?= $semImagem ?>" data-secao="Logo" data-pos="0">
     <link rel="stylesheet" href="../css/styleconfig.css">
@@ -19,10 +21,10 @@
     <script src="../script/ampliarimgscript.js" defer></script>
     <script src="../script/imagens-dinamicas.js" defer></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <title>Quarto II | Oasis Dune</title>
+    <title><?= $comodo['nomeComodo'] ?> | Oasis Dune</title>
 </head>
 <body data-alojamento="<?= (int) $codAlojamento ?>" data-sem-imagem="<?= $semImagem ?>">
-    <div class="fundo-fixo" data-secao="Quarto II" data-pos="0" data-fundo style="background-image: url('<?= $semImagem ?>');"></div>
+    <div class="fundo-fixo" data-secao="<?= $comodo['nomeComodo'] ?>" data-pos="0" data-fundo style="background-image: url('<?= $semImagem ?>');"></div>
 
     <div class="conteudo-site">
         <header>
@@ -49,27 +51,32 @@
 
         <div class="titulo">
             <div class="conteudo-titulo">
-                <h1>Quarto II</h1>
+                <h1><?php echo $comodo['nomeComodo'];?></h1>
             </div>
         </div>
 
         <div class="conteudoA">
-            <h1>Sobre o Quarto II</h1>
-            <p>Espaçoso quarto equipado com cama de casal, ar condicionado e varanda privativa com vista mar. Inclui acesso a closet e roupa de cama de elevada qualidade, ideal para quem procura maior capacidade sem abdicar do conforto e da vista panorâmica.</p>
+            <h1>Sobre o Comodo</h1>
+            <?php 
+            echo '<p>'.$comodo['sobreComodo'].'</p>';
+            ?>
         </div>
 
         <div class="areaA">
             <h1>Comodidades</h1>
+            <div class="areaB">
                 <div class="areaBPrincipal">
                     <div class="comodidades">
-                        <span class="comodidade"><i class="fa-solid fa-bed"></i>2 camas de casal</span>
-                        <span class="comodidade"><i class="fa-solid fa-door-open"></i>Armário de roupa</span>
-                        <span class="comodidade"><i class="fa-solid fa-pump-soap"></i>Artigos essenciais</span>
-                        <span class="comodidade"><i class="fa-solid fa-shirt"></i>Cabides</span>
-                        <span class="comodidade"><i class="fa-solid fa-vault"></i>Cofre</span>
-                        <span class="comodidade"><i class="fa-solid fa-moon"></i>Estores blackout</span>
-                        <span class="comodidade"><i class="fa-solid fa-mattress-pillow"></i>Roupa de cama</span>
-                        <span class="comodidade"><i class="fa-solid fa-snowflake"></i>Ar condicionado</span>
+                        <?php
+                        
+                        $comodidades = SELECT($pdo, "SELECT * FROM comodidade INNER JOIN comodo on comodidade.codComodo = comodo.codComodo
+                         WHERE comodidade.codComodo = $codComodo AND comodo.codAlojamento = $codAlojamento");
+                        foreach($comodidades as $comodidade){
+                            echo "<span class='comodidade'><i class='fa-solid fa-{$comodidade['iconeComodidade']}'></i>{$comodidade['nomeComodidade']}</span>";
+                        }
+
+                        ?>
+                    </div>
                 </div>
             </div>
         </div>
@@ -78,12 +85,12 @@
             <h1>Galeria</h1>
             <div class="areaImg">
                 <?php
-                    $imagens = SELECT($pdo, 'SELECT ordem FROM imagemassociacao WHERE idSecao = :idsecao;', ['idsecao' => 8]);
+                    $imagens = SELECT($pdo, 'SELECT ordem FROM imagemassociacao AS i INNER JOIN secao AS s ON s.idSecao = i.idSecao WHERE s.nomeSecao = :nomeSecao;', ['nomeSecao' => $comodo['nomeComodo']]);
 
                     for ( $x = 0; $x < count($imagens); $x++ ) {
-                        echo "<img src=\"<?= $semImagem ?>\" data-secao=\"Quarto II\" data-pos=\"$x\" alt=\"Quarto II\" loading=\"lazy\">";
+                        echo "<img src=\"<?= $semImagem ?>\" data-secao=\"". $comodo['nomeComodo'] ."\" data-pos=\"$x\" alt=\"". $comodo['nomeComodo'] ."\" loading=\"lazy\">";
                     }
-                ?> 
+                ?>                
             </div>  
         </div>
 
