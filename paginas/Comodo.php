@@ -16,7 +16,7 @@
     <meta property="og:type" content="website">
     <link rel="icon" href="<?= $semImagem ?>" data-secao="Logo" data-pos="0">
     <link rel="stylesheet" href="../css/styleconfig.css">
-    <link rel="stylesheet" href="../css/styleQuaII.css">
+    <link rel="stylesheet" href="../css/styleComodo.css">
     <script src="../script/script.js" defer></script>
     <script src="../script/ampliarimgscript.js" defer></script>
     <script src="../script/imagens-dinamicas.js" defer></script>
@@ -90,8 +90,8 @@
                     for ( $x = 0; $x < count($imagens); $x++ ) {
                         echo "<img src=\"<?= $semImagem ?>\" data-secao=\"". $comodo['nomeComodo'] ."\" data-pos=\"$x\" alt=\"". $comodo['nomeComodo'] ."\" loading=\"lazy\">";
                     }
-                ?>                
-            </div>  
+                ?>             
+            </div>
         </div>
 
         <div class="modal-lightbox" id="modalLightbox">
