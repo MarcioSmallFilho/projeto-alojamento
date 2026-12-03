@@ -2,6 +2,8 @@
     $semImagem     = '../imagens/imagens/sem-imagem.svg'; // usada quando falta a associação
     require_once "../PHP/auth.php";
     $pdo = ConnectDB();
+    $codComodo = 1;
+    $comodo = SELECT($pdo, "select * from comodo where codComodo = $codComodo")[0];
 ?>
 <!DOCTYPE html>
 <html lang="pt-pt">
@@ -49,13 +51,15 @@
 
         <div class="titulo">
             <div class="conteudo-titulo">
-                <h1>Quarto I</h1>
+                <h1><?php echo $comodo['nomeComodo'];?></h1>
             </div>
         </div>
 
         <div class="conteudoA">
-            <h1>Sobre o Quarto</h1>
-            <p>Acolhedor quarto equipado com cama de casal, ar condicionado e acesso a closet. Inclui roupa de cama e atoalhados de elevada qualidade, ideal para um descanso tranquilo e confortável.</p>
+            <h1>Sobre o Comodo</h1>
+            <?php 
+            echo '<p>'.$comodo['sobreComodo'].'</p>';
+            ?>
         </div>
 
         <div class="areaA">
@@ -63,13 +67,15 @@
             <div class="areaB">
                 <div class="areaBPrincipal">
                     <div class="comodidades">
-                        <span class="comodidade"><i class="fa-solid fa-door-open"></i>Armário de roupa</span>
-                        <span class="comodidade"><i class="fa-solid fa-pump-soap"></i>Artigos essenciais</span>
-                        <span class="comodidade"><i class="fa-solid fa-shirt"></i>Cabides</span>
-                        <span class="comodidade"><i class="fa-solid fa-vault"></i>Cofre</span>
-                        <span class="comodidade"><i class="fa-solid fa-moon"></i>Estores blackout</span>
-                        <span class="comodidade"><i class="fa-solid fa-mattress-pillow"></i>Roupa de cama</span>
-                        <span class="comodidade"><i class="fa-solid fa-snowflake"></i>Ar condicionado</span>
+                        <?php
+                        
+                        $comodidades = SELECT($pdo, "SELECT * FROM comodidade INNER JOIN comodo on comodidade.codComodo = comodo.codComodo
+                         WHERE comodidade.codComodo = $codComodo AND comodo.codAlojamento = $codAlojamento");
+                        foreach($comodidades as $comodidade){
+                            echo "<span class='comodidade'><i class='fa-solid fa-{$comodidade['iconeComodidade']}'></i>{$comodidade['nomeComodidade']}</span>";
+                        }
+
+                        ?>
                     </div>
                 </div>
             </div>

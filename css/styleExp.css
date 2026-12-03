@@ -28,7 +28,7 @@
   height: 300px;
   display: flex;
   flex-direction: row;  
-  background-color: var(--cor-fundo-2); 
+  background-color: var(--cor-fundo-1); 
 }
 
 .icones > div {
