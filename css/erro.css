@@ -1,0 +1,384 @@
+/* ==========================================================
+   Oasis Dune – páginas de erro (404) e de conta suspensa (ban)
+   Usa as mesmas cores, fontes e componentes do resto do site.
+   ========================================================== */
+
+:root {
+  --cor-fundo-1: white;
+  --cor-fundo-2: #dcdcdc;
+  --cor-txt: white;
+  --cor-1: #070607;
+  --cor-2: #201009;
+  --cor-3: #9F1209;
+  --cor-4: #B73312;
+  --cor-5: #dc8030;
+  --cor-6: wheat;
+  --creme: #f6ecd9;
+  --creme-2: #ecd5ae;
+  --borda: #dccdb8;
+  --suave: #6e5b50;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body.erro {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: black;
+  color: var(--cor-txt);
+}
+
+/* ---------- Fundo fixo (igual ao do site) ---------- */
+
+.fundo-fixo {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.fundo-fixo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(7, 6, 7, .15) 0, rgba(7, 6, 7, .75) 85%),
+    linear-gradient(180deg, rgba(7, 6, 7, .55), rgba(32, 16, 9, .55));
+}
+
+/* ---------- Cabeçalho (mesmo aspeto translúcido do site) ---------- */
+
+.erro-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  height: 100px;
+  padding: 0 10%;
+  background-color: rgba(0, 0, 0, .26);
+  backdrop-filter: blur(4px);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--cor-txt);
+  text-decoration: none;
+}
+
+.marca img {
+  height: 64px;
+  width: auto;
+  transition: transform .3s ease-in-out;
+}
+
+.marca:hover img { transform: scale(1.15) rotate(-10deg); }
+
+.marca span {
+  font-size: .85rem;
+  font-weight: 700;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+
+.erro-header nav { display: flex; gap: 25px; }
+
+.erro-header nav a {
+  color: var(--cor-txt);
+  font-weight: bolder;
+  text-decoration: none;
+  transition: color .2s ease-in-out;
+}
+
+.erro-header nav a:hover { color: var(--cor-5); }
+
+/* ---------- Zona central ---------- */
+
+.erro-centro {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 40px 16px 60px;
+}
+
+/* Painel com blur e bordas esbatidas (como o título das outras páginas) */
+.erro-painel {
+  width: min(760px, 100%);
+  padding: 70px 60px;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%),
+                      linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, black 14%, black 86%, transparent 100%),
+              linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+  animation: subir .7s ease-out both;
+}
+
+.etiqueta {
+  margin: 0 0 6px;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  color: var(--cor-5);
+}
+
+/* ---------- 404 com sol nas dunas no lugar do zero ---------- */
+
+.codigo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .02em;
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: clamp(6rem, 22vw, 11rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--cor-6);
+  text-shadow: 0 6px 30px rgba(0, 0, 0, .55);
+}
+
+.codigo svg {
+  height: .92em;
+  width: auto;
+  overflow: visible;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .45));
+}
+
+.codigo .sol { animation: nascer 3.2s ease-in-out infinite alternate; }
+
+.erro-painel h1 {
+  margin: 6px 0 0;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+  position: relative;
+  display: inline-block;
+}
+
+.erro-painel h1::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  width: 30%;
+  height: 2px;
+  background-color: var(--cor-3);
+}
+
+.erro-painel p.texto {
+  margin: 28px auto 0;
+  max-width: 46ch;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, .86);
+}
+
+/* ---------- Botões (mesmos do site) ---------- */
+
+.acoes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 34px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 16px 28px;
+  border: 2px solid transparent;
+  border-radius: 15px;
+  background-color: var(--cor-4);
+  color: var(--cor-txt);
+  font: inherit;
+  font-weight: bolder;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all ease-in-out .2s;
+}
+
+.btn:hover  { background-color: var(--cor-5); }
+.btn:active { background-color: var(--cor-3); }
+.btn:focus-visible { outline: 3px solid rgba(245, 222, 179, .7); outline-offset: 3px; }
+
+.btn.contorno {
+  background-color: transparent;
+  border-color: var(--cor-6);
+  color: var(--cor-6);
+}
+
+.btn.contorno:hover { background-color: var(--cor-6); color: var(--cor-2); }
+.btn.contorno:active { background-color: transparent; color: var(--cor-6); }
+
+/* ---------- Rodapé fino ---------- */
+
+.erro-rodape {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
+  padding: 22px 16px;
+  background: linear-gradient(0deg, var(--cor-1), var(--cor-2));
+  font-size: .8rem;
+  font-weight: bolder;
+}
+
+.erro-rodape a { color: var(--cor-txt); text-decoration: none; }
+.erro-rodape a:hover { color: var(--cor-5); }
+
+/* ==========================================================
+   Página de conta suspensa (cartão creme das páginas de auth)
+   ========================================================== */
+
+body.erro.ban .fundo-fixo::after {
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(32, 16, 9, .35) 0, rgba(7, 6, 7, .85) 90%),
+    linear-gradient(180deg, rgba(159, 18, 9, .35), rgba(7, 6, 7, .6));
+}
+
+.ban .erro-header { justify-content: center; }
+
+.cartao-ban {
+  position: relative;
+  width: min(480px, 100%);
+  padding: 40px 34px 30px;
+  text-align: center;
+  color: var(--cor-2);
+  background: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+  overflow: hidden;
+  animation: subir .6s ease-out both;
+}
+
+.cartao-ban::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--cor-3), var(--cor-5));
+}
+
+.selo {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #fdecea, #f6d3cd);
+  border: 2px solid rgba(159, 18, 9, .25);
+  color: var(--cor-3);
+}
+
+.selo svg { width: 40px; height: 40px; }
+
+.cartao-ban .etiqueta { color: var(--cor-4); }
+
+.cartao-ban h1 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+
+.cartao-ban .texto {
+  margin: 14px 0 0;
+  color: var(--suave);
+  line-height: 1.6;
+}
+
+.aviso {
+  margin: 24px 0 0;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: .92rem;
+  line-height: 1.5;
+  color: #7a0e07;
+  background: #fdecea;
+  border-left: 4px solid var(--cor-3);
+  border-radius: 8px;
+}
+
+.aviso strong { display: block; margin-bottom: 4px; }
+
+.aviso ul { margin: 6px 0 0; padding-left: 18px; }
+
+.contacto-ban {
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px dashed var(--borda);
+  font-size: .9rem;
+  color: var(--suave);
+}
+
+.contacto-ban a { color: var(--cor-3); font-weight: 600; text-decoration: none; }
+.contacto-ban a:hover { text-decoration: underline; }
+
+.cartao-ban .acoes { flex-direction: column; margin-top: 26px; }
+.cartao-ban .btn { background-color: var(--cor-3); }
+.cartao-ban .btn:hover { background-color: var(--cor-4); }
+.cartao-ban .btn:active { background-color: var(--cor-2); }
+
+.cartao-ban .btn.contorno {
+  background-color: transparent;
+  border-color: var(--borda);
+  color: var(--cor-2);
+}
+
+.cartao-ban .btn.contorno:hover { background-color: var(--creme); border-color: var(--cor-5); color: var(--cor-2); }
+
+/* ---------- Animações ---------- */
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes nascer {
+  from { transform: translateY(7px); }
+  to   { transform: translateY(-5px); }
+}
+
+/* ---------- Ecrãs pequenos / preferências ---------- */
+
+@media (max-width: 768px) {
+  .erro-header { height: 80px; padding: 0 20px; }
+  .marca img { height: 50px; }
+  .marca span { display: none; }
+  .erro-header nav { gap: 16px; font-size: .9rem; }
+  .erro-header nav .opcional { display: none; }
+  .erro-painel {
+    padding: 50px 22px;
+    /* só esbate em cima e em baixo, para os botões não ficarem desvanecidos */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 10%, black 90%, transparent 100%);
+  }
+}
+
+@media (max-width: 480px) {
+  .cartao-ban { padding: 34px 20px 24px; }
+  .btn { width: 100%; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
