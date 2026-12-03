@@ -249,10 +249,9 @@ $valor = $valor[0];
             <div class="conteudoA">
                 <h1>Avaliações</h1>
                 <div class="avaliacao">
-                    <form id="f">
+                    <form class="avaliacao">
                         <h1>Enviar avaliação</h1>
 
-                        <p>Nota</p>
                         <div class="stars">
                             <input type="radio" name="nota" id="s10" value="5"><label for="s10" class="inteira" title="5"></label>
                             <input type="radio" name="nota" id="s9" value="4.5"><label for="s9" class="meia" title="4.5"></label>
