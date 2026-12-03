@@ -122,26 +122,30 @@
             <h3>Artur</h3>
         </div>
         <footer>
+            <?php
+            $infoFooter = SELECT($pdo, "SELECT tel, nRegisto, morada, email, sobreFooter FROM Alojamento WHERE codAlojamento = $codAlojamento")[0];
+            echo"
             <div>
-                <img src="<?= $semImagem ?>" data-secao='Logo' data-pos="2" class='logotipo' height="100px" onclick="goto('index.php')">
-                <p>+351 935 334 117</p> 
-                <p>info.oasisdune@gmail.com</p> 
-                <p>Rua Fernão Martins da Costa, 4935-158 Viana do Castelo</p> 
-                <p>Registro nº 159124/AL</p>
+                <img src= '$semImagem' data-secao='Logo' data-pos='2' class='logotipo' height='100px' onclick='goto('index.php')'>
+                <p>{$infoFooter['tel']}</p> 
+                <p>{$infoFooter['email']}</p> 
+                <p>{$infoFooter['morada']}</p> 
+                <p>Registro nº {$infoFooter['nRegisto']}</p>
             </div>
             <div>
                 <b>Sobre o alojamento</b>
-                <p>Oasis Dune é uma moradia de luxo junto à Praia do Cabedelo, com acesso direto às dunas e vista para o mar. Ideal para até 6 pessoas, oferece conforto, jacuzzi, terraço, cozinha equipada e espaços de lazer, numa localização perfeita para relaxar e desfrutar de atividades como windsurf, ciclismo e ténis.</p>
+                <p>{$infoFooter['sobreFooter']}</p>
             </div>
             <div>
                 <h2>Alojamento</h2>
-                <a href="oalojamento.php">O Alojamento</a> 
-                <a href="experiencias.php">Experiências</a> 
-                <a href="contactos.php">Contactos</a>
-                <a href="calendario.php">Reservar</a>
-                <a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener">Livro de Reclamações</a><br>
-                <a href="https://www.airbnb.pt/rooms/1193985038143849991?source_impression_id=p3_1792669220_P3AOW4b4XqChBI5x" class="airbnb_btn">Mais no Airbnb</a>
-            </div>
+                <a href='oalojamento.php'>O Alojamento</a> 
+                <a href='experiencias.php'>Experiências</a> 
+                <a href='contactos.php'>Contactos</a>
+                <a href='calendario.php'>Reservar</a>
+                <a href='https://www.livroreclamacoes.pt/' target='_blank' rel='noopener'>Livro de Reclamações</a><br>
+                <a href='https://www.airbnb.pt/rooms/1193985038143849991?source_impression_id=p3_1792669220_P3AOW4b4XqChBI5x' class='airbnb_btn'>Mais no Airbnb</a>
+            </div>";
+            ?>
         </footer>
     </div>
 </body>
