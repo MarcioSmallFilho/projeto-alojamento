@@ -21,8 +21,8 @@
 (function () {
     'use strict';
 
-    const ENDPOINT = '../PHP/imagens-secao.php';
-    const BASE = '../'; // pasta do projeto vista a partir de paginas/
+    const ENDPOINT = document.body.dataset.endpoint || '../PHP/imagens-secao.php';
+    const BASE = document.body.dataset.base !== undefined ? document.body.dataset.base : '../';
 
     const ATRIBUTOS_PERMITIDOS = ['src', 'href', 'poster'];
     const ATRIBUTO_POR_ETIQUETA = { A: 'href', LINK: 'href', AREA: 'href' };
