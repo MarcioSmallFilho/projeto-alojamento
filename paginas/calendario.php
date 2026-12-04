@@ -84,6 +84,7 @@ $valor = $valor[0];
                         <input type="date" name="checkout" style="display: none;">
                         <input type="hidden" name="confirmarReserva" id="confirmarReserva" value="0">
                         <input type="hidden" name="formulario" value="reservar">
+                        
                         <div>
                             <div>
                                 <h3>Adultos:</h3>
