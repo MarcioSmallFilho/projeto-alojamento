@@ -99,8 +99,30 @@ form.formulario{
 }
 
 div.formulario {
-    width: 20%;
+    min-width: 20%;
+    width: fit-content;
     margin: 8px
+}
+
+.maximo {width: 100%;}
+
+div.formulario > div{
+    padding: 15px;
+    background-color: color-mix(in srgb, white, black 5%);
+    max-height: 375px;
+    display: flex;
+    flex-direction: column;
+    border: solid 2px color-mix(in srgb, white, black 25%);
+    border-top: none;
+    overflow-y: auto;
+}
+div.formulario > div > p{
+    background-color: color-mix(in srgb, darkcyan, black 25%);
+    color: white;
+    font-weight: bolder;
+    padding: 5px;
+    margin: 2.5px;
+    border-radius: 50px;
 }
 
 .formularios {

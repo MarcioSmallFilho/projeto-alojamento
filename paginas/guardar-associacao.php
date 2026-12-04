@@ -329,7 +329,7 @@ $camposFormulario = [
 
             <p class="mensagem"><?= assocEscapar($mensagem) ?></p>
 
-            <form method="POST" class="formulario">
+            <form method="POST" class="formulario" id="formAssociar">
                 <input type="hidden" name="formulario_id" value="Guardar">
 
                 <input type="hidden" name="csrf"
@@ -444,6 +444,40 @@ $camposFormulario = [
                 <button type="submit">Retirar associação</button>
             </form>
         </div>
+        <?php
+            $condicao = ['ia.codAlojamento = :cod'];
+            $param = [':cod' => $codAlojamento];
+            echo '<div class="formulario maximo"><h2>Associações</h2><div>';
+            echo '
+            <form method=\'GET\'>
+                <input type="text" name="filtroSecao" placeholder="Escreva uma secao...">
+                <input type="hidden" name="secao" value="imagens">
+                <input type="hidden" name="Filtro" value="ativo">
+                <button type="submit">Filtrar</button>
+            </form><br>';
+
+            if (isset($_GET['Filtro']) AND !empty($_GET)){
+                $condicao[] = 'nomeSecao LIKE "%'. $_GET['filtroSecao'] . '%";'; 
+            }
+            $associacoes = SELECT($pdo, 'SELECT * FROM imagem AS i INNER JOIN secao AS s INNER JOIN imagemassociacao AS ia ON i.codImagem = ia.codImagem AND s.idSecao = ia.idSecao WHERE '. implode(' AND ', $condicao) .';', $param);
+            if (empty($associacoes)){
+                echo '<p>Não tem associações, então por condolencia poderia pesquisar outra secao caro mó senhor...</p>';
+            }
+            foreach($associacoes as $associacao){
+                // Endereço da imagem no mesmo formato que o elFinder devolve
+                $urlImagem = '/sites/projeto-alojamento/' . implode('/', array_map('rawurlencode', explode('/', (string) $associacao['caminho'])));
+
+                echo '<p><a href="#formAssociar" class="mudar"'
+                    . ' data-alojamento="' . (int) ($associacao['codAlojamento'] ?? $codAlojamento) . '"'
+                    . ' data-secao="' . (int) $associacao['idSecao'] . '"'
+                    . ' data-caminho="' . assocEscapar($urlImagem) . '"'
+                    . ' data-ordem="' . (int) $associacao['ordem'] . '"'
+                    . ' data-destaque="' . (int) ($associacao['destaque'] ?? 0) . '"'
+                    . '>Mudar</a>'
+                    . '|Nome: "' . assocEscapar($associacao['nomeOriginal']) . '"|Seção: "' . assocEscapar($associacao['nomeSecao']) . '"|Ordem: "' . (int) $associacao['ordem'] . '"|</p>';
+            }
+            echo '</div></div>';
+        ?>
     </div>
 
 <script>
@@ -454,6 +488,25 @@ function abrirBiblioteca() {
         'width=1100,height=750'
     );
 }
+
+// Clicar em "Mudar": copia os dados da linha para o formulário "Associar imagem"
+document.addEventListener('click', function (e) {
+    const link = e.target.closest('a.mudar');
+    if (!link) return;
+
+    e.preventDefault();
+
+    const form = document.getElementById('formAssociar');
+
+    form.elements['codAlojamento'].value = link.dataset.alojamento;
+    form.elements['idSecao'].value       = link.dataset.secao;
+    form.elements['ordem'].value         = link.dataset.ordem;
+    form.elements['destaque'].checked    = link.dataset.destaque === '1';
+
+    selecionarImagem(link.dataset.caminho);
+
+    form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
 
 function selecionarImagem(url) {
 
