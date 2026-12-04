@@ -152,10 +152,7 @@
             <img id="imgLightbox" src="" alt="Imagem ampliada">
         </div>
 
-        <div class="areaReservar">
-            <h1>Que tal uma dormida? ...</h1>
-            <input type="button" value="Reserve agora!" onclick="goto('calendario.php')">
-        </div>
+        <?= botaoReservar() ?>
 
         <footer>
             <?php

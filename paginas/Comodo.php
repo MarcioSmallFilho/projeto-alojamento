@@ -100,10 +100,7 @@
             <img id="imgLightbox" src="" alt="Imagem ampliada">
         </div>
 
-        <div class="areaReservar">
-            <h1>O que achou? Gostou? ...</h1>
-            <input type="button" value="Reserve neste instante!" onclick="gotoAIRBNB()">
-        </div>
+        <?= botaoReservar() ?>
 
         <footer>
             <?php
