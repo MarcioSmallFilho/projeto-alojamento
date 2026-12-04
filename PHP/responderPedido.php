@@ -19,9 +19,14 @@ if(isset($deQuem)){
         INSERT($pdo, "UPDATE reserva SET estadoReserva = '{$estadoRecebido}' WHERE codReserva = :cod ; ", [':cod' => $reserva['codReserva']]);
     }
 }else{
-    if($estadoRecebido == 'Aceite'){
-        $reserva = SELECT($pdo, 'SELECT * FROM reserva where codReserva = :cod', [':cod' => $Codigo])[0];
+    //verificar se a reserva já n começou
+    $reserva = SELECT($pdo, 'SELECT * FROM reserva where codReserva = :cod', [':cod' => $Codigo])[0];
+    $agora = date('Y-m-d H:i:s');
+    if($reserva['checkIn'] < $agora){
+        $_SESSION['erro'] = 'A reserva já começou.';
+    }
 
+    if($estadoRecebido == 'Aceite'){
         $reservasAceites = SELECT($pdo, 'SELECT checkIn, checkOut FROM reserva WHERE (estadoReserva = "Aceite" OR estadoReserva = "Bloqueado")  AND codAlojamento = '.$codAlojamento.'');  
 
         foreach($reservasAceites as $reservaAceite){

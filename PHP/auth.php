@@ -328,5 +328,8 @@ function mandarMsg($pdo, $codUtilizador, $msg) {
     }
 }
 
+function converterParaJSON($lista) {
+    return json_encode($lista, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+}
 
 iniciarSessaoSegura();
