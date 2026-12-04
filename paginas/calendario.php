@@ -320,7 +320,9 @@ $valor = $valor[0];
                     if ($_SERVER['REQUEST_METHOD'] === 'POST' 
                         && isset($_POST['formulario']) 
                         && $_POST['formulario'] === 'avaliacao') {
-
+                        if(!isset($_POST['nota'])){
+                            $_POST['nota'] = 0;
+                        }
                         if($existe){
 
                             INSERT($pdo, "
