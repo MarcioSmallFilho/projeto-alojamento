@@ -122,6 +122,7 @@
                                         ':dataEnvio'     => $dataHora,
                                     ]
                                 );
+                                msgEnviada($pdo, $_SESSION["codUtilizador"], trim($_POST['mensagem']));
                             }
                         }
                 ?>
@@ -129,10 +130,7 @@
             </div>
         </div>
 
-        <div class="areaReservar">
-            <h1>Resolvemos as suas dúvidas? ...</h1>
-            <input type="button" value="Reserve agora!" onclick="goto('calendario.php')">
-        </div>
+        <?= botaoReservar() ?>
 
         <footer>
             <?php

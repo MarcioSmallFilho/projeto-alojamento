@@ -34,8 +34,8 @@
             <a href="paginas/contactos.php">Contactos</a>
             <a href="paginas/calendario.php">Reservar</a>
             <?php
-                admPage($pdo);
-                paginaLogin($pdo);
+                admPage($pdo, true);
+                paginaLogin($pdo, true);
             ?>
         </nav>
     </header>

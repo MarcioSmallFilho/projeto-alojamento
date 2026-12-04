@@ -167,9 +167,13 @@ function is_admin(PDO $pdo) {
 }
 
 //Botão para mandar a pagina de admin
-function admPage(PDO $pdo){
+function admPage(PDO $pdo, $raiz = false){
     if (is_admin($pdo)){
-        echo '<a href="/sites/projeto-alojamento/paginas/paginaadmin.php">Admin Page</a>';
+        if ($raiz) {
+            echo "<a href=\"paginas/paginaadmin.php\">Admin Page</a>";
+        }else {
+            echo '<a href="paginaadmin.php">Admin Page</a>';
+        }
     }
 }
 
@@ -231,10 +235,55 @@ function INSERT($pdo, $sql, $params=[]){
     }
 
 //Se está logado aparece o logout, se não aparece para logar
-function paginaLogin(PDO $pdo){
-    if (utilizadorAutenticado($pdo)){echo '<a href="/sites/projeto-alojamento/PHP/logout.php">Logout</a>';}
-    else{echo '<a href="/sites/projeto-alojamento/paginas/login.php">Login/Register</a>';}
+function paginaLogin(PDO $pdo, $raiz = false){
+    
+    if (utilizadorAutenticado($pdo)){
+        if ($raiz) {
+            $link = 'PHP/logout.php';
+        }else {
+            $link = '../PHP/logout.php';
+        }
+        echo '<a href="'.$link.'">Logout</a>';
+    }
+    else{
+        if ($raiz) {
+            $link = 'paginas/login.php';
+        }else {
+            $link = '../paginas/login.php';
+        }
+        echo '<a href="'. $link .'">Login/Register</a>';
+    }
 }
+
+function botaoReservar(){
+    $frase = [
+        'Que tal descansar?',
+        'Gostou? Reserve!',
+        'Vamos de férias?',
+        'O seu descanso espera!',
+        'Pronto para relaxar?',
+        'Merece esta pausa!',
+        'Partiu viajar?',
+        'Fique por cá!',
+        'Aproveite o momento!',
+        'A sua estadia começa aqui!'
+    ];
+    $botao = [
+        'Reserve Agora!',
+        'Reservar',
+        'Reserve Neste Instante!',
+        'Quero Reservar!',
+        'Garantir Estadia!',
+        'Marcar Férias!',
+        'Escolher Datas!',
+        'Não Vou Perder!',
+        'Quero Conhecer!',
+        'Reservar Já!'
+    ];
+
+    echo '<div class="areaReservar"> <h1>'.$frase[rand(0,9)].'</h1> <input type="button" value="'.$botao[rand(0,9)].'" onclick="goto(\'calendario.php\')"> </div>';
+}
+
 function verificarEmailExiste($email) {
     // 1. Valida a sintaxe primeiro
     if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -310,7 +359,7 @@ function responderMsg($pdo, $codUtilizador, $codMsg, $msg) {
     $utilizadorMsg = SELECT($pdo, "SELECT nomeUtilizador,emailUtilizador,mensagem FROM Utilizador AS u INNER JOIN contacto AS c ON u.codUtilizador = c.codUtilizador WHERE c.codUtilizador = :cod AND codMensagem = :codMsg", [':cod' => $codUtilizador, ':codMsg' => $codMsg])[0];
 
     if (!empty($msg)){
-        $msg = '<p>Resposta para o utilizador: <b>' . $utilizadorMsg['nomeUtilizador'] . '</b> para a mensagem: <b>"' . $utilizadorMsg['mensagem'] . '"</b><br>' . "<p><b>Resposta:</b>" . $msg . "</p>";
+        $msg = '<p>Resposta para o utilizador: <b>' . $utilizadorMsg['nomeUtilizador'] . '</b> para a mensagem: <b>"' . $utilizadorMsg['mensagem'] . '"</b></p><br>' . "<p><b>Resposta:</b>" . $msg . "</p>";
         enviarEmail([Email, 'Proprietario'], $utilizadorMsg['emailUtilizador'], 'Resposta', $msg);
     }else{
         return 'Não foi possivel fazer essa operação';
@@ -321,8 +370,19 @@ function mandarMsg($pdo, $codUtilizador, $msg) {
     $utilizador = SELECT($pdo, "SELECT nomeUtilizador,emailUtilizador FROM Utilizador WHERE codUtilizador = :cod", [':cod' => $codUtilizador])[0];
 
     if (!empty($msg)){
-        $msg = '<p>Mensagem enviada para o utilizador: <b>' . $utilizador['nomeUtilizador'] . '</b><br>' . "<p>" . $msg . "</p>";
+        $msg = '<p>Mensagem enviada para o utilizador: <b>' . $utilizador['nomeUtilizador'] . '</b></p><br>' . "<p>" . $msg . "</p>";
         enviarEmail([Email, 'Proprietario'], $utilizador['emailUtilizador'], 'Mensagem Enviada', $msg);
+    }else{
+        return 'Não foi possivel fazer essa operação';
+    }
+}
+
+function msgEnviada($pdo, $codUtilizador, $msg) {
+    $utilizador = SELECT($pdo, "SELECT nomeUtilizador,emailUtilizador FROM Utilizador WHERE codUtilizador = :cod", [':cod' => $codUtilizador])[0];
+    
+    if (!empty($msg)){
+        $msg = '<p>Mensagem enviada pelo utilizador: <b>' . $utilizador['nomeUtilizador'] . '</b></p><br><p>"' . $msg . '"</p><p><b>Responda a mensagem:</b><a href="http://localhost/sites/projeto-alojamento/paginas/paginaadmin.php?secao=msg">Gerir Mensagens</a></p>';
+        enviarEmail([Email, $utilizador['nomeUtilizador']], Email, 'Mensagem Recebida', $msg);
     }else{
         return 'Não foi possivel fazer essa operação';
     }
