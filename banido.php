@@ -1,3 +1,8 @@
+<?php
+    $semImagem     = 'imagens/imagens/sem-imagem.svg'; // usada quando falta a associação
+    require_once "PHP/auth.php";
+    $pdo = ConnectDB();
+?>
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
@@ -5,15 +10,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex">
     <title>Conta suspensa | Oasis Dune</title>
-    <link rel="icon" href="imagens/imagens/logo-icone.png">
+    <link rel="icon" href="<?= $semImagem ?>" data-secao="Logo" data-pos="0">
     <link rel="stylesheet" href="css/erro.css">
+    <script src="script/imagens-dinamicas.js" defer></script>
 </head>
-<body class="erro ban">
-    <div class="fundo-fixo" style="background-image: url('imagens/imagens/jardim-portao.jpg');"></div>
+<body data-alojamento="<?= (int) $codAlojamento ?>" data-sem-imagem="<?= $semImagem ?>" data-endpoint="PHP/imagens-secao.php" data-base="" class="erro ban">
+    <div class="fundo-fixo" data-secao="ban" data-pos="0" data-fundo style="background-image: url('<?= $semImagem ?>');"></div>
 
     <header class="erro-header">
         <div class="marca">
-            <img src="imagens/imagens/logo-icone.png" alt="">
+            <img src="<?= $semImagem ?>" data-secao="Logo" data-pos="2" alt="">
             <span>Oasis Dune</span>
         </div>
     </header>

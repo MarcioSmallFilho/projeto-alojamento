@@ -1,7 +1,7 @@
 <?php
 
 require_once 'C:/xampp/database.php';
-require_once '../enviar.php';
+require_once __DIR__ . '/../enviar.php';
 
 const COOKIE_TOKEN    = 'remember_me';
 const TOKEN_DIAS      = 30;
@@ -122,7 +122,7 @@ function exigirLogin(PDO $pdo, $source = ''): void
         if(isset($ban)){
             $ban = $ban[0];
             if ($ban['ban'] == True){
-                header('Location: ../banido.html');
+                header('Location: ../banido.php');
                 exit();
             }
         }
@@ -169,7 +169,7 @@ function is_admin(PDO $pdo) {
 //Botão para mandar a pagina de admin
 function admPage(PDO $pdo){
     if (is_admin($pdo)){
-        echo '<a href="paginaadmin.php">Admin Page</a>';
+        echo '<a href="/sites/projeto-alojamento/paginas/paginaadmin.php">Admin Page</a>';
     }
 }
 
@@ -232,8 +232,8 @@ function INSERT($pdo, $sql, $params=[]){
 
 //Se está logado aparece o logout, se não aparece para logar
 function paginaLogin(PDO $pdo){
-    if (utilizadorAutenticado($pdo)){echo '<a href="../PHP/logout.php">Logout</a>';}
-    else{echo '<a href="login.php">Login/Register</a>';}
+    if (utilizadorAutenticado($pdo)){echo '<a href="/sites/projeto-alojamento/PHP/logout.php">Logout</a>';}
+    else{echo '<a href="/sites/projeto-alojamento/paginas/login.php">Login/Register</a>';}
 }
 function verificarEmailExiste($email) {
     // 1. Valida a sintaxe primeiro

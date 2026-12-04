@@ -1,3 +1,8 @@
+<?php
+    $semImagem     = 'imagens/imagens/sem-imagem.svg'; // usada quando falta a associação
+    require_once "PHP/auth.php";
+    $pdo = ConnectDB();
+?>
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
@@ -11,15 +16,16 @@
     -->
     <base href="/sites/projeto-alojamento/">
     <title>Página não encontrada | Oasis Dune</title>
-    <link rel="icon" href="imagens/imagens/logo-icone.png">
+    <link rel="icon" href="<?= $semImagem ?>" data-secao="Logo" data-pos="0">
     <link rel="stylesheet" href="css/erro.css">
+    <script src="script/imagens-dinamicas.js" defer></script>
 </head>
-<body class="erro">
-    <div class="fundo-fixo" style="background-image: url('imagens/imagens/jardim-noite.jpg');"></div>
+<body data-alojamento="<?= (int) $codAlojamento ?>" data-sem-imagem="<?= $semImagem ?>" data-endpoint="PHP/imagens-secao.php" data-base="" class="erro">
+    <div class="fundo-fixo" data-secao="404" data-pos="0" data-fundo style="background-image: url('<?= $semImagem ?>');"></div>
 
     <header class="erro-header">
         <a class="marca" href="paginas/index.php" aria-label="Oasis Dune – página inicial">
-            <img src="imagens/imagens/logo-icone.png" alt="">
+            <img src="<?= $semImagem ?>" data-secao="Logo" data-pos="2" alt="">
             <span>Oasis Dune</span>
         </a>
         <nav>
@@ -27,6 +33,10 @@
             <a class="opcional" href="paginas/experiencias.php">Experiências</a>
             <a href="paginas/contactos.php">Contactos</a>
             <a href="paginas/calendario.php">Reservar</a>
+            <?php
+                admPage($pdo);
+                paginaLogin($pdo);
+            ?>
         </nav>
     </header>
 

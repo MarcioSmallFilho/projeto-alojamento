@@ -4,6 +4,7 @@
     $pdo = ConnectDB();
     $codComodo = $_GET['comodo'];
     $comodo = SELECT($pdo, "select * from comodo where codComodo = $codComodo")[0];
+    if (empty( $comodo )) {header('Location: ../404.html');}
 ?>
 <!DOCTYPE html>
 <html lang="pt-pt">
