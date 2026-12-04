@@ -119,102 +119,333 @@ h1{
 
 /* ===== Formulário de avaliação ===== */
 form.avaliacao {
+  position: relative;
+  overflow: hidden;
   width: 90%;
-  max-width: 420px;
+  max-width: 440px;
   margin: 10px;
-  padding: 25px;
+  padding: 34px 30px 30px;
   box-sizing: border-box;
   background-color: var(--cor-6);
-  border-radius: 20px;
   border: solid 2px var(--cor-5);
+  border-radius: 22px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
   align-self: center;
   justify-self: center;
   text-align: center;
 }
 
+/* faixa decorativa no topo do cartão */
+form.avaliacao::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(90deg, var(--cor-4), #d97724);
+}
+
+/* ----- Título ----- */
+form.avaliacao h1 {
+  position: relative;
+  display: inline-block;
+  margin: 6px 0 22px;
+  font-size: 1.7rem;
+  font-weight: bolder;
+  color: var(--cor-4);
+}
+
+form.avaliacao h1::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  transform: translateX(-50%);
+  width: 40%;
+  height: 3px;
+  border-radius: 3px;
+  background-color: #d97724;
+}
+
+/* ----- Parágrafos e legendas ----- */
 /* anula o max-width/padding que .conteudoB p põe nos parágrafos do formulário */
 form.avaliacao p {
   max-width: 100%;
   padding-top: 0;
-  margin: 15px 0 0;
+  margin: 18px 0 0;
   text-align: left;
   font-weight: bolder;
   color: var(--cor-2);
 }
 
-form.avaliacao .stars {
-  justify-content: center;
+form.avaliacao p label[for="texto"] {
+  font-size: 0.95rem;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
 }
 
-.stars label::before {
-  color: color-mix(in srgb, var(--cor-2) 30%, transparent);
-}
-
-.stars input:checked ~ label::before,
-.stars label:hover::before,
-.stars label:hover ~ label::before {
+/* texto com a nota escolhida, se existir */
+form.avaliacao p#valor {
+  margin-top: 6px;
+  text-align: center;
+  font-weight: normal;
   color: #d97724;
 }
 
+/* ----- Estrelas (maiores) ----- */
+form.avaliacao .stars {
+  justify-content: center;
+  margin: 6px 0 2px;
+}
+
+form.avaliacao .stars label {
+  width: 1.4rem;
+  height: 2.8rem;
+}
+
+form.avaliacao .stars label::before {
+  width: 2.8rem;
+  font-size: 2.8rem;
+  line-height: 2.8rem;
+  color: color-mix(in srgb, var(--cor-2) 25%, transparent);
+  transition: color 0.15s ease, text-shadow 0.15s ease;
+}
+
+form.avaliacao .stars label.inteira::before {
+  left: -1.4rem;
+}
+
+form.avaliacao .stars input:checked ~ label::before,
+form.avaliacao .stars label:hover::before,
+form.avaliacao .stars label:hover ~ label::before {
+  color: #d97724;
+  text-shadow: 0 0 10px rgba(217, 119, 36, 0.45);
+}
+
+/* ----- Comentário ----- */
 form.avaliacao textarea {
   width: 100%;
+  min-height: 130px;
   box-sizing: border-box;
-  margin-top: 8px;
-  padding: 10px 15px;
+  margin-top: 10px;
+  padding: 14px 16px;
   font: inherit;
   font-size: 16px;
+  line-height: 1.5;
   color: #333;
-  background-color: #f8f9fa;
-  border: 2px solid #ccc;
-  border-radius: 8px;
+  background-color: #fbfaf8;
+  border: 2px solid #ddd;
+  border-radius: 12px;
   outline: none;
-  resize: vertical;
-  transition: all 0.3s ease;
   resize: none;
+  transition: all 0.3s ease;
+}
+
+form.avaliacao textarea::placeholder {
+  color: #aaa;
+  font-style: italic;
 }
 
 form.avaliacao textarea:hover {
-  border-color: #999;
+  border-color: #aaa;
 }
 
 form.avaliacao textarea:focus {
   border-color: #d97724;
   background-color: #fff;
-  box-shadow: 0 0 8px rgba(217, 119, 36, 0.4);
+  box-shadow: 0 0 0 4px rgba(217, 119, 36, 0.18);
 }
 
+/* ----- Botão ----- */
 form.avaliacao button[type="submit"] {
-  margin-top: 20px;
-  padding: 14px 24px;
+  width: 100%;
+  margin-top: 24px;
+  padding: 15px 24px;
   font: inherit;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.5px;
   color: #fff;
-  background-color: #d97724;
+  background: linear-gradient(90deg, #d97724 0%, #e8913f 50%, #d97724 100%);
+  background-size: 200% auto;
   border: none;
-  border-radius: 8px;
+  border-radius: 12px;
   cursor: pointer;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+  box-shadow: 0 4px 10px rgba(217, 119, 36, 0.35);
   transition: all 0.3s cubic-bezier(0, 0, 0.1, 1);
 }
 
 form.avaliacao button[type="submit"]:hover {
-  background-color: #b55e1a;
-  transform: scale(1.02);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.24);
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(217, 119, 36, 0.45);
 }
 
 form.avaliacao button[type="submit"]:active {
-  transform: scale(0.96);
+  transform: scale(0.97);
+  box-shadow: 0 2px 6px rgba(217, 119, 36, 0.35);
 }
 
+/* ----- Mensagem de resposta ----- */
 form.avaliacao #msg {
+  margin-top: 16px;
   text-align: center;
+  font-weight: 600;
+  color: var(--cor-4);
+}
+
+@media (max-width: 480px) {
+  form.avaliacao {
+    padding: 28px 20px 24px;
+  }
+
+  form.avaliacao h1 {
+    font-size: 1.4rem;
+  }
 }
 
 div.avaliacao {
+  margin: 30px;
   display: grid;
   grid-template-columns: 1fr 1fr;
+}
+
+.reservasPassadas {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 22px;
+  justify-content: center;
+  align-items: flex-start;
+
+  max-height: 560px;
+  overflow-y: auto;
+  padding: 28px 16px 20px; /* espaço para as cartas subirem sem serem cortadas */
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--cor-4) transparent;
+}
+
+.reservasPassadas::-webkit-scrollbar { width: 8px; }
+.reservasPassadas::-webkit-scrollbar-thumb {
+  background-color: var(--cor-4);
+  border-radius: 8px;
+}
+
+/* ===== A carta ===== */
+.reservasPassadas > div {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+
+  width: 170px;
+  min-width: 0;
+  max-width: none;
+  aspect-ratio: 5 / 7; /* proporção de carta de jogar */
+  box-sizing: border-box;
+  padding: 26px 18px;
+
+  background-color: var(--cor-6);
+  border: 2px solid var(--cor-4);
+  border-radius: 14px;
+  text-align: center;
+  cursor: pointer;
+
+  /* moldura interior dupla */
+  box-shadow:
+    inset 0 0 0 6px var(--cor-6),
+    inset 0 0 0 8px color-mix(in srgb, var(--cor-4) 55%, transparent),
+    0 6px 14px rgba(0, 0, 0, 0.25);
+
+  transform: rotate(var(--giro, 0deg));
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* cada carta com uma inclinação ligeiramente diferente */
+.reservasPassadas > div:nth-child(3n + 1) { --giro: -2deg; }
+.reservasPassadas > div:nth-child(3n + 2) { --giro: 1.5deg; }
+.reservasPassadas > div:nth-child(3n + 3) { --giro: -0.8deg; }
+
+/* símbolos nos cantos, como numa carta de jogar */
+.reservasPassadas > div::before,
+.reservasPassadas > div::after {
+  content: "✦";
+  position: absolute;
+  font-size: 1.1rem;
+  line-height: 1;
+  color: var(--cor-4);
+}
+
+.reservasPassadas > div::before { top: 14px; left: 16px; }
+.reservasPassadas > div::after  { bottom: 14px; right: 16px; transform: rotate(180deg); }
+
+/* ===== Interação ===== */
+.reservasPassadas > div:hover {
+  --giro: 0deg;
+  transform: translateY(-10px) scale(1.04);
+  box-shadow:
+    inset 0 0 0 6px var(--cor-6),
+    inset 0 0 0 8px color-mix(in srgb, var(--cor-4) 55%, transparent),
+    0 16px 26px rgba(0, 0, 0, 0.32);
+}
+
+.reservasPassadas > div:active {
+  transform: translateY(-4px) scale(0.98);
+}
+
+/* carta escolhida: sobe, endireita e ganha brilho dourado */
+.reservasPassadas > div.selecionado {
+  --giro: 0deg;
+  transform: translateY(-16px) scale(1.06);
+  border-color: #d97724;
+  background-color: color-mix(in srgb, #d97724 14%, var(--cor-6));
+  box-shadow:
+    inset 0 0 0 6px color-mix(in srgb, #d97724 14%, var(--cor-6)),
+    inset 0 0 0 8px #d97724,
+    0 0 0 3px rgba(217, 119, 36, 0.35),
+    0 18px 30px rgba(0, 0, 0, 0.35);
+}
+
+.reservasPassadas > div.selecionado::before,
+.reservasPassadas > div.selecionado::after {
+  color: #d97724;
+}
+
+/* ===== Conteúdo ===== */
+.reservasPassadas > div div {
+  width: fit-content;
+  align-self: center;
+}
+
+.reservasPassadas p {
+  width: fit-content;
+  margin: 0;
+  padding: 2px 0;
+  line-height: 1.35;
+  color: var(--cor-2);
+}
+
+.reservasPassadas p:first-child {
+  font-weight: bolder;
+  font-size: 1.05rem;
+  padding-bottom: 6px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid color-mix(in srgb, var(--cor-4) 50%, transparent);
+}
+
+@media (max-width: 768px) {
+  .reservasPassadas {
+    max-height: 70vh;
+    gap: 16px;
+  }
+
+  .reservasPassadas > div {
+    width: 150px;
+  }
 }
 
 .fc-day{  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;

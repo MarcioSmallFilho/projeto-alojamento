@@ -254,46 +254,6 @@ $valor = $valor[0];
             <div class="conteudoA">
                 <h1>Avaliações</h1>
                 <div class="avaliacao" id="avaliacao" style="scroll-margin-top: 200px;">
-                    <div class="reservasPassadas">
-                    <?php
-                        $codR = $_GET['codR'] ?? null;
-
-                       $reservas = SELECT($pdo, "
-                            SELECT reserva.codReserva, reserva.dataReserva
-                            FROM reserva
-                            LEFT JOIN avaliacao 
-                                ON avaliacao.codReserva = reserva.codReserva
-                            WHERE reserva.codUtilizador = {$_SESSION['codUtilizador']}
-                            AND avaliacao.codReserva IS NULL AND reserva.estadoReserva = 'Aceite' AND reserva.checkIn < NOW()
-                        ");
-
-                        //verificar se o cod de reserva selecionado existe, se não, não permite a avaliação
-                        $existe = False;
-                        foreach ($reservas as $r) {
-                            $cod = $r['codReserva'];
-
-                            if (isset($codR) && ($codR == $cod)) {
-                                echo $r['dataReserva'] . 
-                                "<a href='#avaliacao' style='color: red;'>Avaliar</a>";
-                            } else {
-                                echo $r['dataReserva'] . 
-                                "<a href='?codR=$cod#avaliacao'>Avaliar</a>";
-                            }
-                            if (isset($codR) && $cod == $codR) {
-                                $existe = true;
-                            }
-                        }
-                        if($reservas)
-                            echo "<script>document.querySelectorAll('.conteudoA').forEach(elemento => {
-                            elemento.style.display = 'block';
-                        });</script>";
-                        else{
-                            echo "<script>document.querySelectorAll('.conteudoA').forEach(elemento => {
-                            elemento.style.display = 'none';
-                        });</script>";
-                        }
-                    ?>
-                </div>
                     <form class="avaliacao" method="POST">
                         <h1>Enviar avaliação</h1>
                         
@@ -318,6 +278,44 @@ $valor = $valor[0];
                         <button type="submit">Enviar</button>
                         <p id="msg"></p>
                     </form>
+                    <div class="reservasPassadas">
+                        <?php
+                            $codR = $_GET['codR'] ?? null;
+
+                            $reservas = SELECT($pdo, "
+                                SELECT reserva.codReserva, reserva.checkIn, reserva.checkOut
+                                FROM reserva
+                                LEFT JOIN avaliacao 
+                                    ON avaliacao.codReserva = reserva.codReserva
+                                WHERE reserva.codUtilizador = {$_SESSION['codUtilizador']}
+                                AND avaliacao.codReserva IS NULL AND reserva.estadoReserva = 'Aceite' AND reserva.checkIn < NOW()
+                            ");
+
+                            //verificar se o cod de reserva selecionado existe, se não, não permite a avaliação
+                            $existe = False;
+                            foreach ($reservas as $r) {
+                                $cod = $r['codReserva'];
+
+                                if (isset($codR) && ($codR == $cod)) {
+                                    echo "<div class=\"selecionado\"><div onclick=\"goto('#avaliacao')\"><p>CheckIn: " . $r['checkIn'] . "</p><p>CheckOut: " . $r['checkOut'] . "</p></div>A ser Avaliado</div>";
+                                } else {
+                                    echo "<div><div onclick=\"goto('?codR=$cod#avaliacao')\"><p>CheckIn: " . $r['checkIn'] . "</p><p>CheckOut: " . $r['checkOut'] . "</p></div>Avaliar</div>";
+                                }
+                                if (isset($codR) && $cod == $codR) {
+                                    $existe = true;
+                                }
+                            }
+                            if($reservas)
+                                echo "<script>document.querySelectorAll('.avaliacao').forEach(elemento => {
+                                elemento.style.display = 'grid';
+                            });</script>";
+                            else{
+                                echo "<script>document.querySelectorAll('.avaliacao').forEach(elemento => {
+                                elemento.style.display = 'none';
+                            });</script>";
+                            }
+                        ?>
+                    </div>
                     <?php
                     if ($_SERVER['REQUEST_METHOD'] === 'POST' 
                         && isset($_POST['formulario']) 
