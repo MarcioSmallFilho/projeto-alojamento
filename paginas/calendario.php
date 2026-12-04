@@ -16,7 +16,7 @@
 $valor = $valor[0];
 ?>
 <!DOCTYPE html>
-<html lang="pt-pt">
+<html lang="pt-pt" style="scroll-behavior: none;">
 <head> 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -83,6 +83,7 @@ $valor = $valor[0];
                         <input type="date" name="checkin" style="display: none;">
                         <input type="date" name="checkout" style="display: none;">
                         <input type="hidden" name="confirmarReserva" id="confirmarReserva" value="0">
+                        <input type="hidden" name="formulario" value="reservar">
                         <div>
                             <div>
                                 <h3>Adultos:</h3>
@@ -109,7 +110,10 @@ $valor = $valor[0];
                                     </button>';
                             }
 
-                            if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+                            if ($_SERVER['REQUEST_METHOD'] === 'POST' 
+                                && isset($_POST['formulario']) 
+                                && $_POST['formulario'] === 'reservar') {
+
                                 $erro = '';
                                 $checkinStr = $_POST['checkin'] ?? '';
                                 $checkoutStr = $_POST['checkout'] ?? '';
@@ -248,10 +252,51 @@ $valor = $valor[0];
             
             <div class="conteudoA">
                 <h1>Avaliações</h1>
-                <div class="avaliacao">
-                    <form class="avaliacao">
-                        <h1>Enviar avaliação</h1>
+                <div class="avaliacao" id="avaliacao" style="scroll-margin-top: 200px;">
+                    <div class="reservasPassadas">
+                    <?php
+                        $codR = $_GET['codR'] ?? null;
 
+                       $reservas = SELECT($pdo, "
+                            SELECT reserva.codReserva, reserva.dataReserva
+                            FROM reserva
+                            LEFT JOIN avaliacao 
+                                ON avaliacao.codReserva = reserva.codReserva
+                            WHERE reserva.codUtilizador = {$_SESSION['codUtilizador']}
+                            AND avaliacao.codReserva IS NULL AND reserva.estadoReserva = 'Aceite' AND reserva.checkIn < NOW()
+                        ");
+
+                        //verificar se o cod de reserva selecionado existe, se não, não permite a avaliação
+                        $existe = False;
+                        foreach ($reservas as $r) {
+                            $cod = $r['codReserva'];
+
+                            if (isset($codR) && ($codR == $cod)) {
+                                echo $r['dataReserva'] . 
+                                "<a href='#avaliacao' style='color: red;'>Avaliar</a>";
+                            } else {
+                                echo $r['dataReserva'] . 
+                                "<a href='?codR=$cod#avaliacao'>Avaliar</a>";
+                            }
+                            if (isset($codR) && $cod == $codR) {
+                                $existe = true;
+                            }
+                        }
+                        if($reservas)
+                            echo "<script>document.querySelectorAll('.conteudoA').forEach(elemento => {
+                            elemento.style.display = 'block';
+                        });</script>";
+                        else{
+                            echo "<script>document.querySelectorAll('.conteudoA').forEach(elemento => {
+                            elemento.style.display = 'none';
+                        });</script>";
+                        }
+                    ?>
+                </div>
+                    <form class="avaliacao" method="POST">
+                        <h1>Enviar avaliação</h1>
+                        
+                        <input type="hidden" name="formulario" value="avaliacao">
                         <div class="stars">
                             <input type="radio" name="nota" id="s10" value="5"><label for="s10" class="inteira" title="5"></label>
                             <input type="radio" name="nota" id="s9" value="4.5"><label for="s9" class="meia" title="4.5"></label>
@@ -264,15 +309,28 @@ $valor = $valor[0];
                             <input type="radio" name="nota" id="s2" value="1"><label for="s2" class="inteira" title="1"></label>
                             <input type="radio" name="nota" id="s1" value="0.5"><label for="s1" class="meia" title="0.5"></label>
                         </div>
-
                         <p>
                             <label for="texto">Comentário</label><br>
-                            <textarea id="texto" rows="6" cols="40"></textarea>
+                            <textarea id="texto" name="texto" rows="6" cols="40"></textarea>
                         </p>
 
                         <button type="submit">Enviar</button>
                         <p id="msg"></p>
                     </form>
+                    <?php
+                    if ($_SERVER['REQUEST_METHOD'] === 'POST' 
+                        && isset($_POST['formulario']) 
+                        && $_POST['formulario'] === 'avaliacao') {
+
+                        if($existe){
+
+                            INSERT($pdo, "
+                                INSERT INTO avaliacao (codReserva, nota, conteudo, codUtilizador, dataEnvio)
+                                VALUES ($codR, {$_POST['nota']}, '{$_POST['texto']}', {$_SESSION['codUtilizador']}, NOW())
+                            ");
+                        }
+                    }
+                    ?>
                 </div>
             </div>
 
