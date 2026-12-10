@@ -75,6 +75,9 @@ function notificacao($mensagem, $tipo = "erro") {
             box-shadow: 0 5px 20px rgba(0,0,0,.25);
             animation: entrar .4s ease;
         }
+            .notificacao a{
+                color: #fff;
+            }
         .notificacao.sair { animation: sair .4s forwards; }
         .icone { color: var(--cor); font-size: 24px; }
         .conteudo { flex: 1; min-width: 0; }
@@ -129,7 +132,7 @@ function notificacao($mensagem, $tipo = "erro") {
         var titulo = document.createElement('strong');
         titulo.textContent = d.titulo;
         var texto = document.createElement('p');
-        texto.textContent = d.mensagem; // textContent = sem HTML, sem XSS
+        texto.innerHTML = d.mensagem;
         conteudo.append(titulo, texto);
 
         var fechar = document.createElement('button');

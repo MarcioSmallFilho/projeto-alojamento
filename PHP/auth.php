@@ -387,6 +387,34 @@ function msgEnviada($pdo, $codUtilizador, $msg) {
         return 'Não foi possivel fazer essa operação';
     }
 }
+//função para mostrar estrelas
+function mostrarAvaliacaoEstrelas($avaliacao) {
+
+    $avaliacao = (float) str_replace(',', '.', (string) $avaliacao);
+    $avaliacao = max(0, min(5, $avaliacao));
+    $avaliacao = round($avaliacao * 2) / 2;
+
+    $texto = rtrim(rtrim(number_format($avaliacao, 1, ',', ''), '0'), ',');
+
+    $html = '<div class="avaliacao-estrelas" role="img" aria-label="Avaliação de ' . $texto . ' em 5">';
+
+    for ($i = 1; $i <= 5; $i++) {
+
+        $preenchimento = $avaliacao - ($i - 1);
+
+        if ($preenchimento >= 1) {
+            $classe = 'avaliacao-estrelas-inteira';
+        } elseif ($preenchimento >= 0.5) {
+            $classe = 'avaliacao-estrelas-meia';
+        } else {
+            $classe = 'avaliacao-estrelas-vazia';
+        }
+
+        $html .= '<span class="' . $classe . '" aria-hidden="true"></span>';
+    }
+
+    return $html . '</div>';
+}
 
 
 iniciarSessaoSegura();

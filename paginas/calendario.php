@@ -84,6 +84,7 @@ $valor = $valor[0];
                         <input type="date" name="checkout" style="display: none;">
                         <input type="hidden" name="confirmarReserva" id="confirmarReserva" value="0">
                         <input type="hidden" name="formulario" value="reservar">
+                        
                         <div>
                             <div>
                                 <h3>Adultos:</h3>
@@ -319,7 +320,9 @@ $valor = $valor[0];
                     if ($_SERVER['REQUEST_METHOD'] === 'POST' 
                         && isset($_POST['formulario']) 
                         && $_POST['formulario'] === 'avaliacao') {
-
+                        if(!isset($_POST['nota'])){
+                            $_POST['nota'] = 0;
+                        }
                         if($existe){
 
                             INSERT($pdo, "

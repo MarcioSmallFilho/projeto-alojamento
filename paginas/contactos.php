@@ -3,7 +3,7 @@
     require_once "../PHP/auth.php";
     $semImagem     = '../imagens/imagens/sem-imagem.svg'; // usada quando falta a associação
     $pdo = ConnectDB();
-    exigirLogin($pdo);
+    exigirLogin($pdo, 'contactos.php');
 ?>
 <!DOCTYPE html>
 <html lang="pt-pt">

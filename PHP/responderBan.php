@@ -11,7 +11,7 @@ $Codigo = $_GET['cod'];
 $reservas = SELECT($pdo, "SELECT * FROM reserva WHERE estadoReserva = 'Aceite' AND codUtilizador = $Codigo");
 //Caso o utilizador esteja a ser banido e houver reservas ativas dele.
 if($reservas and $estadoRecebido){
-    $_SESSION['aviso'] = 'O utilizador banido continha reservas ativas, deseja cancelar as reservas? '."<a href='../PHP/responderPedido.php?request=Recusada&from=$Codigo'>Cancelar</a>".' / '."<a href='../PHP/responderBan.php?request=0&cod=$Codigo'>Desbanir</a>";
+    $_SESSION['aviso'] = 'O utilizador banido continha reservas ativas, deseja cancelar as reservas? '."<a href='../PHP/responderPedido.php?request=Recusada&from=$Codigo'>Cancelar</a> / <a href='../PHP/responderBan.php?request=0&cod=$Codigo'>Desbanir</a>";
     INSERT($pdo, "UPDATE utilizador SET ban = {$estadoRecebido} WHERE codUtilizador = $Codigo; ");
 }else{
     INSERT($pdo, "UPDATE utilizador SET ban = {$estadoRecebido} WHERE codUtilizador = $Codigo; ");
