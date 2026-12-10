@@ -59,34 +59,19 @@
             <div class="areaB">
                 <div class="areaBPrincipal">
                     <div class="comodidades">
-                        <span class="comodidade"><i class="fa-solid fa-wifi"></i>Wi-Fi</span>
-                        <span class="comodidade"><i class="fa-solid fa-umbrella-beach"></i>Acesso à praia</span>
-                        <span class="comodidade"><i class="fa-solid fa-water"></i>Vista para o oceano</span>
-                        <span class="comodidade"><i class="fa-solid fa-shower"></i>Casa de banho privativa</span>
-                        <span class="comodidade"><i class="fa-solid fa-bath"></i>Banheira de hidromassagem</span>
-                        <span class="comodidade"><i class="fa-solid fa-broom"></i>Serviço de limpeza diário</span>
-                        <span class="comodidade"><i class="fa-solid fa-square-parking"></i>Estacionamento gratuito no local</span>
-                        <span class="comodidade"><i class="fa-solid fa-video"></i>Câmaras de segurança no exterior</span>
-
-                        <!-- Extras: começam escondidos -->
-                        <span class="comodidade extra"><i class="fa-solid fa-tv"></i>TV</span>
-                        <span class="comodidade extra"><i class="fa-solid fa-vault"></i>Cofre</span>
-                        <span class="comodidade extra"><i class="fa-solid fa-leaf"></i>Jardim</span>
-                        <span class="comodidade extra"><i class="fa-solid fa-door-open"></i>Closet</span>
-                        <span class="comodidade extra"><i class="fa-solid fa-utensils"></i>Cozinha</span>
-                        <span class="comodidade extra"><i class="fa-solid fa-warehouse"></i>Garagem</span>
-                        <span class="comodidade extra"><i class="fa-solid fa-couch"></i>Sofá-cama</span>
-                        <span class="comodidade extra"><i class="fa-solid fa-shirt"></i>Lavandaria</span>
-                        <span class="comodidade extra"><i class="fa-solid fa-chair"></i>Mesa de jantar</span>
-                        <span class="comodidade extra"><i class="fa-solid fa-snowflake"></i>Ar condicionado</span>
-                        <span class="comodidade extra"><i class="fa-solid fa-mug-hot"></i>Máquina de café</span>
-                        <span class="comodidade extra"><i class="fa-solid fa-door-closed"></i>Entrada privada</span>
-                        <span class="comodidade extra"><i class="fa-solid fa-sun"></i>Espreguiçadeiras</span>
-                        <span class="comodidade extra"><i class="fa-solid fa-moon"></i>Estores blackout</span>
-                        <span class="comodidade extra"><i class="fa-solid fa-fire-extinguisher"></i>Extintor de incêndio</span>
-                        <span class="comodidade extra"><i class="fa-solid fa-sink"></i>Máquina de lavar loiça</span>
-                        <span class="comodidade extra"><i class="fa-solid fa-kit-medical"></i>Kit de primeiros socorros</span>
-                        <span class="comodidade extra"><i class="fa-solid fa-fire"></i>Lareira interior (a lenha)</span>
+                        <?php
+                            $qt = 0; 
+                            $comodidadesAlojamento = SELECT($pdo, "SELECT * FROM comodidadealojamento Where codAlojamento = $codAlojamento");
+                            foreach($comodidadesAlojamento as $comod){
+                                if($qt <= 8){
+                                    echo "<span class='comodidade'><i class='fa-solid fa-{$comod['iconeComodidade']}'></i>{$comod['nomeComodidade']}</span>";
+                                }else{
+                                    echo "<span class='comodidade extra'><i class='fa-solid fa-{$comod['iconeComodidade']}></i>{$comod['nomeComodidade']}</span>";
+                                }
+                                $qt++;
+                            }
+                        
+                        ?>
                     </div>
 
                     <button id="botaoMostrarMais" class="btn-mostrar-mais" onclick="toggleComodidades()">
