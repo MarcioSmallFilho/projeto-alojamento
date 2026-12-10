@@ -230,3 +230,31 @@ body.auth {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
+INSERT INTO comodidadealojamento (codAloj, nomeComodidade, iconeComodidade)
+VALUES
+(2, 'Wi-Fi', 'wifi'),
+(2, 'Acesso à praia', 'umbrella-beach'),
+(2, 'Vista para o oceano', 'water'),
+(2, 'Casa de banho privativa', 'shower'),
+(2, 'Banheira de hidromassagem', 'bath'),
+(2, 'Serviço de limpeza diário', 'broom'),
+(2, 'Estacionamento gratuito no local', 'square-parking'),
+(2, 'Câmaras de segurança no exterior', 'video'),
+(2, 'TV', 'tv'),
+(2, 'Cofre', 'vault'),
+(2, 'Jardim', 'leaf'),
+(2, 'Closet', 'door-open'),
+(2, 'Cozinha', 'utensils'),
+(2, 'Garagem', 'warehouse'),
+(2, 'Sofá-cama', 'couch'),
+(2, 'Lavandaria', 'shirt'),
+(2, 'Mesa de jantar', 'chair'),
+(2, 'Ar condicionado', 'snowflake'),
+(2, 'Máquina de café', 'mug-hot'),
+(2, 'Entrada privada', 'door-closed'),
+(2, 'Espreguiçadeiras', 'sun'),
+(2, 'Estores blackout', 'moon'),
+(2, 'Extintor de incêndio', 'fire-extinguisher'),
+(2, 'Máquina de lavar loiça', 'sink'),
+(2, 'Kit de primeiros socorros', 'kit-medical'),
+(2, 'Lareira interior (a lenha)', 'fire');
