@@ -66,7 +66,7 @@
                                 if($qt <= 8){
                                     echo "<span class='comodidade'><i class='fa-solid fa-{$comod['iconeComodidade']}'></i>{$comod['nomeComodidade']}</span>";
                                 }else{
-                                    echo "<span class='comodidade extra'><i class='fa-solid fa-{$comod['iconeComodidade']}></i>{$comod['nomeComodidade']}</span>";
+                                    echo "<span class='comodidade extra'><i class='fa-solid fa-{$comod['iconeComodidade']}'></i>{$comod['nomeComodidade']}</span>";
                                 }
                                 $qt++;
                             }
