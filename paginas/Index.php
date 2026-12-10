@@ -83,7 +83,7 @@
                     $comodidades = SELECT($pdo, 'SELECT nomeComodo,codComodo FROM comodo WHERE codAlojamento = :codAloj', [':codAloj' => $codAlojamento]);
 
                     foreach ($comodidades as $comodidade) {
-                        echo '<div class="card1" data-secao="'.$comodidade['nomeComodo'].'" data-pos="0" data-fundo style="background-image: url(\'<?= $semImagem ?>\');"><div>'.$comodidade['nomeComodo'].'<button class="btn-card" onclick="goto(\'Comodo.php?comodo='.$comodidade['codComodo'].'\')">Saber Mais</button></div></div>'; 
+                        echo '<div class="card1" data-secao="'.$comodidade['nomeComodo'].'" data-pos="0" data-fundo style="background-image: url(\''.$semImagem.'\');"><div>'.$comodidade['nomeComodo'].'<button class="btn-card" onclick="goto(\'Comodo.php?comodo='.$comodidade['codComodo'].'\')">Saber Mais</button></div></div>'; 
                     }
                 ?>
             </div>

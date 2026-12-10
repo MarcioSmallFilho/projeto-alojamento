@@ -448,6 +448,394 @@ div.avaliacao {
   }
 }
 
+/* ===== Sumário das avaliações — estilo "favorito dos hóspedes" (só CSS, sem mexer no PHP) ===== */
+.sumarioAvaliacao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  width: 90%;
+  max-width: 1000px;
+  margin: 30px auto 28px;
+  padding: 10px 10px 28px;
+  box-sizing: border-box;
+  border-bottom: 1px solid color-mix(in srgb, var(--cor-4) 25%, transparent);
+}
+
+/* ----- 1) Média, com os ramos de louros dos lados ----- */
+.avaliacaoMedia {
+  order: 1;
+  padding: 14px 88px;
+  font-size: clamp(3rem, 9vw, 5.2rem);
+  font-weight: bolder;
+  line-height: 1.1;
+  color: var(--cor-4);
+
+  background-image:
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 120'><g><path d='M42 114C14 98 6 54 30 6' fill='none' stroke='%239f1209' stroke-width='2.4' stroke-linecap='round'/><ellipse cx='24.2' cy='108.7' rx='3.4' ry='8' fill='%23b73312' transform='rotate(-101 24.2 108.7)'/><ellipse cx='34.2' cy='98.4' rx='3.4' ry='8' fill='%23dc8030' transform='rotate(9 34.2 98.4)'/><ellipse cx='17.0' cy='97.6' rx='3.4' ry='8' fill='%23b73312' transform='rotate(-87 17.0 97.6)'/><ellipse cx='28.8' cy='90.1' rx='3.4' ry='8' fill='%23dc8030' transform='rotate(23 28.8 90.1)'/><ellipse cx='12.1' cy='84.8' rx='3.4' ry='8' fill='%23b73312' transform='rotate(-75 12.1 84.8)'/><ellipse cx='24.8' cy='80.2' rx='3.4' ry='8' fill='%23dc8030' transform='rotate(35 24.8 80.2)'/><ellipse cx='9.6' cy='70.8' rx='3.4' ry='8' fill='%23b73312' transform='rotate(-64 9.6 70.8)'/><ellipse cx='22.6' cy='68.7' rx='3.4' ry='8' fill='%23dc8030' transform='rotate(46 22.6 68.7)'/><ellipse cx='9.4' cy='55.6' rx='3.4' ry='8' fill='%23b73312' transform='rotate(-55 9.4 55.6)'/><ellipse cx='22.2' cy='55.7' rx='3.4' ry='8' fill='%23dc8030' transform='rotate(55 22.2 55.7)'/><ellipse cx='11.7' cy='39.6' rx='3.4' ry='8' fill='%23b73312' transform='rotate(-46 11.7 39.6)'/><ellipse cx='23.9' cy='41.5' rx='3.4' ry='8' fill='%23dc8030' transform='rotate(64 23.9 41.5)'/><ellipse cx='16.4' cy='22.9' rx='3.4' ry='8' fill='%23b73312' transform='rotate(-38 16.4 22.9)'/><ellipse cx='27.8' cy='26.4' rx='3.4' ry='8' fill='%23dc8030' transform='rotate(72 27.8 26.4)'/><ellipse cx='27.9' cy='6.3' rx='3.2' ry='8' fill='%23b73312' transform='rotate(15 27.9 6.3)'/></g></svg>"),
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 120'><g transform='translate(60 0) scale(-1 1)'><path d='M42 114C14 98 6 54 30 6' fill='none' stroke='%239f1209' stroke-width='2.4' stroke-linecap='round'/><ellipse cx='24.2' cy='108.7' rx='3.4' ry='8' fill='%23b73312' transform='rotate(-101 24.2 108.7)'/><ellipse cx='34.2' cy='98.4' rx='3.4' ry='8' fill='%23dc8030' transform='rotate(9 34.2 98.4)'/><ellipse cx='17.0' cy='97.6' rx='3.4' ry='8' fill='%23b73312' transform='rotate(-87 17.0 97.6)'/><ellipse cx='28.8' cy='90.1' rx='3.4' ry='8' fill='%23dc8030' transform='rotate(23 28.8 90.1)'/><ellipse cx='12.1' cy='84.8' rx='3.4' ry='8' fill='%23b73312' transform='rotate(-75 12.1 84.8)'/><ellipse cx='24.8' cy='80.2' rx='3.4' ry='8' fill='%23dc8030' transform='rotate(35 24.8 80.2)'/><ellipse cx='9.6' cy='70.8' rx='3.4' ry='8' fill='%23b73312' transform='rotate(-64 9.6 70.8)'/><ellipse cx='22.6' cy='68.7' rx='3.4' ry='8' fill='%23dc8030' transform='rotate(46 22.6 68.7)'/><ellipse cx='9.4' cy='55.6' rx='3.4' ry='8' fill='%23b73312' transform='rotate(-55 9.4 55.6)'/><ellipse cx='22.2' cy='55.7' rx='3.4' ry='8' fill='%23dc8030' transform='rotate(55 22.2 55.7)'/><ellipse cx='11.7' cy='39.6' rx='3.4' ry='8' fill='%23b73312' transform='rotate(-46 11.7 39.6)'/><ellipse cx='23.9' cy='41.5' rx='3.4' ry='8' fill='%23dc8030' transform='rotate(64 23.9 41.5)'/><ellipse cx='16.4' cy='22.9' rx='3.4' ry='8' fill='%23b73312' transform='rotate(-38 16.4 22.9)'/><ellipse cx='27.8' cy='26.4' rx='3.4' ry='8' fill='%23dc8030' transform='rotate(72 27.8 26.4)'/><ellipse cx='27.9' cy='6.3' rx='3.2' ry='8' fill='%23b73312' transform='rotate(15 27.9 6.3)'/></g></svg>");
+  background-repeat: no-repeat;
+  background-position: left center, right center;
+  background-size: auto 100%;
+}
+
+/* ----- 2) Título e legenda (texto vindo do CSS) ----- */
+.sumarioAvaliacao::before {
+  content: "O que dizem os hóspedes";
+  order: 2;
+  margin-top: 8px;
+  font-size: 1.7rem;
+  font-weight: bolder;
+  color: var(--cor-4);
+}
+
+.sumarioAvaliacao::after {
+  content: "Avaliações de quem já ficou no Oasis Dune, por nota.";
+  order: 3;
+  max-width: 460px;
+  margin-top: 6px;
+  font-size: 1.1rem;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--cor-2) 70%, transparent);
+}
+
+/* ----- 3) Fila de notas, com divisórias verticais ----- */
+.totalAvaliacao {
+  order: 4;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  direction: rtl; /* 5.0 aparece primeiro; apaga esta linha (e o "direction: ltr" abaixo) para começar em 1.0 */
+  width: 100%;
+  margin-top: 28px;
+}
+
+.totalAvaliacao > div {
+  direction: ltr;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 6px 16px;
+  text-align: left;
+  border-left: 1px solid color-mix(in srgb, var(--cor-2) 25%, transparent);
+  transition: background-color 0.2s ease;
+}
+
+.totalAvaliacao > div:last-child {
+  border-left: 0;
+}
+
+.totalAvaliacao > div:hover {
+  background-color: color-mix(in srgb, #d97724 10%, transparent);
+}
+
+/* ===== As colunas .totalAvaliacao passam a ser as barras do gráfico =====
+   Carregar DEPOIS do CSS do sumário (avaliacoes-sumario.css), para este vencer. */
+
+/* o cartão do gráfico */
+.sumarioAvaliacao .totalAvaliacao {
+  order: 4;
+  display: flex;
+  direction: ltr;               /* 1.0 à esquerda, 5.0 à direita */
+  align-items: flex-end;
+  gap: clamp(4px, 1.5vw, 14px);
+  width: 100%;
+  margin-top: 28px;
+  padding: 26px 18px 14px;
+  box-sizing: border-box;
+
+  background-color: var(--cor-6);
+  border: 2px solid var(--cor-5);
+  border-radius: 18px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* cada coluna = uma barra + total em cima + nota em baixo */
+.sumarioAvaliacao .totalAvaliacao > div {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: center;
+  cursor: default;
+}
+
+.sumarioAvaliacao .totalAvaliacao > div:hover {
+  background: none;
+}
+
+/* a barra (desenhada pelo CSS; a altura vem do JavaScript em --h) */
+.sumarioAvaliacao .totalAvaliacao > div::before {
+  content: "";
+  order: 2;
+  width: 100%;
+  max-width: 54px;
+  height: max(4px, calc(var(--h, 0.1) * 170px));
+  border-radius: 10px 10px 0 0;
+  background: linear-gradient(180deg, #d97724, var(--cor-4));
+  transform-origin: bottom;
+  animation: crescerBarra 0.7s ease-out var(--atraso, 0ms) both;
+  transition: filter 0.2s ease;
+}
+
+.sumarioAvaliacao .totalAvaliacao > div:hover::before {
+  filter: brightness(1.15);
+}
+
+.sumarioAvaliacao .totalAvaliacao > div.vazia::before {
+  background: color-mix(in srgb, var(--cor-2) 25%, transparent);
+}
+
+/* o total (p) fica em cima da barra */
+.sumarioAvaliacao .totalAvaliacao p {
+  order: 1;
+  display: block;
+  min-width: 0;
+  height: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font-size: 0.95rem;
+  font-weight: bolder;
+  line-height: 1;
+  text-align: center;
+  color: var(--cor-2);
+}
+
+/* a nota (h2) fica por baixo */
+.sumarioAvaliacao .totalAvaliacao h2 {
+  order: 3;
+  margin: 0;
+  padding: 8px 0 0;
+  font-size: clamp(0.7rem, 2.2vw, 0.9rem);
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: center;
+  color: var(--cor-2);
+}
+
+@keyframes crescerBarra {
+  from { transform: scaleY(0); }
+  to   { transform: scaleY(1); }
+}
+
+@media (max-width: 640px) {
+  .sumarioAvaliacao .totalAvaliacao {
+    padding: 22px 8px 12px;
+  }
+
+  .sumarioAvaliacao .totalAvaliacao > div,
+  .sumarioAvaliacao .totalAvaliacao > div:last-child {
+    height: 210px;
+    padding: 0;
+    border: 0;
+  }
+
+  .sumarioAvaliacao .totalAvaliacao > div::before {
+    height: max(4px, calc(var(--h, 0.1) * 130px));
+  }
+
+  .sumarioAvaliacao .totalAvaliacao p {
+    font-size: 0.8rem;
+  }
+}
+
+/* ----- Telemóvel ----- */
+@media (max-width: 640px) {
+  .avaliacaoMedia {
+    padding: 10px 62px;
+  }
+
+  .sumarioAvaliacao::before {
+    font-size: 1.4rem;
+  }
+
+  .sumarioAvaliacao::after {
+    font-size: 1rem;
+  }
+
+  .totalAvaliacao {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .totalAvaliacao > div,
+  .totalAvaliacao > div:last-child {
+    align-items: center;
+    padding: 10px 6px;
+    border: 1px solid color-mix(in srgb, var(--cor-2) 20%, transparent);
+    border-radius: 12px;
+  }
+}
+
+.resumoAvaliacoes {
+  display: grid;
+  grid-template-columns: repeat(11, 1fr);
+}
+
+/* ===== Lista de avaliações ===== */
+.listaAvaliacoes {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  width: 100%;
+  margin: 20px auto;
+  padding: 6px 10px;
+  box-sizing: border-box;
+
+  max-height: 560px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cor-4) transparent;
+}
+
+.listaAvaliacoes::-webkit-scrollbar { width: 8px; }
+.listaAvaliacoes::-webkit-scrollbar-thumb {
+  background-color: var(--cor-4);
+  border-radius: 8px;
+}
+
+/* ----- Cartão ----- */
+.avaliacaoCard {
+  position: relative;
+  padding: 20px 22px 18px;
+  box-sizing: border-box;
+  background-color: var(--cor-6);
+  border: 2px solid var(--cor-5);
+  border-left: 6px solid #d97724;
+  border-radius: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.avaliacaoCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.16);
+}
+
+/* aspas decorativas */
+.avaliacaoCard::after {
+  content: "”";
+  position: absolute;
+  right: 18px;
+  bottom: -14px;
+  font-family: Georgia, serif;
+  font-size: 5rem;
+  line-height: 1;
+  color: color-mix(in srgb, var(--cor-4) 18%, transparent);
+  pointer-events: none;
+}
+
+/* ----- Topo: avatar, nome/data e estrelas ----- */
+.avaliacaoTopo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.avatar {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cor-4), #d97724);
+  color: #fff;
+  font-weight: bolder;
+  font-size: 1.2rem;
+}
+
+.avaliacaoInfo {
+  flex: 1 1 140px;
+  min-width: 0;
+}
+
+/* anula o max-width/padding/alinhamento que .conteudoA p e .conteudoB p põem nos parágrafos */
+.listaAvaliacoes .avaliacaoCard p {
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  hyphens: auto;
+}
+
+.listaAvaliacoes .avaliacaoCard p.nome {
+  font-weight: bolder;
+  font-size: 1.05rem;
+  color: var(--cor-4);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.avaliacaoCard .data {
+  font-size: 0.85rem;
+  color: color-mix(in srgb, var(--cor-2) 65%, transparent);
+}
+
+/* ----- Estrelas (aceita meias estrelas pela variável --nota) ----- */
+.estrelas {
+  flex: 0 0 auto;
+  display: inline-block;
+  font-size: 1.5rem;
+  line-height: 1;
+  letter-spacing: 2px;
+}
+
+.estrelas::before {
+  content: "★★★★★";
+  background: linear-gradient(
+    90deg,
+    #d97724 calc(var(--nota) / 5 * 100%),
+    color-mix(in srgb, var(--cor-2) 25%, transparent) 0
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ----- Comentário ----- */
+.listaAvaliacoes .avaliacaoCard p.comentario {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid color-mix(in srgb, var(--cor-4) 30%, transparent);
+  line-height: 1.55;
+  color: var(--cor-2);
+  font-weight: normal;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .listaAvaliacoes {
+    width: 100%;
+    max-height: 70vh;
+  }
+
+  .avaliacaoCard {
+    padding: 16px 16px 14px;
+  }
+
+  .estrelas {
+    font-size: 1.3rem;
+  }
+}
+
 .fc-day{  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   font-weight: bolder;}
 

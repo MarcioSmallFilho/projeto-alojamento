@@ -247,3 +247,43 @@ setInterval(function() {
     }
 
 }, 300000);
+
+// ==========================================
+/*
+ * Transforma as próprias colunas .totalAvaliacao > div (h2 = nota, p = total) em barras.
+ * Só calcula a altura de cada barra; não cria elementos novos e não precisa de mexer no PHP.
+ * Inserir no fim da página:  <script src="script/grafico-avaliacoes.js" defer></script>
+ */
+(function () {
+    'use strict';
+
+    function ligar() {
+        const colunas = Array.from(document.querySelectorAll('.sumarioAvaliacao .totalAvaliacao > div'));
+        if (!colunas.length) return;
+
+        const totais = colunas.map(function (coluna) {
+            const p = coluna.querySelector('p');
+            const total = p ? parseInt(p.textContent, 10) : 0;
+            return isNaN(total) ? 0 : total;
+        });
+
+        const maximo = Math.max.apply(null, totais) || 1;
+
+        colunas.forEach(function (coluna, i) {
+            const h2 = coluna.querySelector('h2');
+            const nota = h2 ? h2.textContent.trim() : '';
+
+            coluna.style.setProperty('--h', totais[i] / maximo);   // 0 a 1
+            coluna.style.setProperty('--atraso', (i * 60) + 'ms');
+            coluna.title = totais[i] + (totais[i] === 1 ? ' avaliação' : ' avaliações') + ' com nota ' + nota;
+
+            if (totais[i] === 0) coluna.classList.add('vazia');
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', ligar);
+    } else {
+        ligar();
+    }
+})();

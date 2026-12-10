@@ -330,6 +330,42 @@ $valor = $valor[0];
                     }
                     ?>
                 </div>
+                <?php
+                    $avaliacoes = SELECT($pdo, 'SELECT nota, COUNT(*) AS total FROM avaliacao GROUP BY nota;');
+                    $media = SELECT($pdo, 'SELECT ROUND(AVG(nota), 1) AS media FROM avaliacao')[0]['media'];
+                    echo '<div class="sumarioAvaliacao"><div class="avaliacaoMedia">' . $media . '</div><div class="totalAvaliacao">';
+
+                    foreach ($avaliacoes as $avaliacao) {
+                        echo '<div><h2>' . $avaliacao['nota'] . '</h2><p>' . $avaliacao['total'] . '</p></div>';
+                    }
+                    echo '</div></div>';
+                ?>
+                <?php
+                    $avaliacoes = SELECT($pdo, "SELECT nomeUtilizador, conteudo, dataEnvio, nota FROM avaliacao AS a INNER JOIN utilizador AS u ON u.codUtilizador = a.codUtilizador ORDER BY nota DESC;");
+                    echo '<div class="listaAvaliacoes">';
+
+                    foreach ($avaliacoes as $avaliacao) {
+                        $nome   = htmlspecialchars($avaliacao['nomeUtilizador'], ENT_QUOTES, 'UTF-8');
+                        $texto  = htmlspecialchars($avaliacao['conteudo'], ENT_QUOTES, 'UTF-8');
+                        $nota   = (float) $avaliacao['nota'];
+                        $data   = date('d/m/Y', strtotime($avaliacao['dataEnvio']));
+                        $inicial = mb_strtoupper(mb_substr($avaliacao['nomeUtilizador'], 0, 1, 'UTF-8'), 'UTF-8');
+
+                        echo '<div class="avaliacaoCard">'
+                            . '<div class="avaliacaoTopo">'
+                            .   '<span class="avatar">' . htmlspecialchars($inicial, ENT_QUOTES, 'UTF-8') . '</span>'
+                            .   '<div class="avaliacaoInfo">'
+                            .     '<p class="nome">' . $nome . '</p>'
+                            .     '<span class="data">' . $data . '</span>'
+                            .   '</div>'
+                            .   '<span class="estrelas" style="--nota:' . $nota . '" title="' . $nota . '/5" aria-label="Nota ' . $nota . ' de 5"></span>'
+                            . '</div>'
+                            . '<p class="comentario">' . $texto . '</p>'
+                            . '</div>';
+                    }
+
+                    echo '</div>';
+                ?>
             </div>
 
         </div>
