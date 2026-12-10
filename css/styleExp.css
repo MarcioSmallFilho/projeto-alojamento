@@ -14,15 +14,7 @@
     color: var(--cor-txt);
 }
 
-.erro {
-  color: red;
-  font-weight: bolder;
-  text-align: center;
-  background-color: yellow;
-  padding: 5px;
-  margin: 0px;
-  border-radius: 5px;
-}
+html { scroll-behavior: smooth; }
 
 .icones {
   height: 300px;
