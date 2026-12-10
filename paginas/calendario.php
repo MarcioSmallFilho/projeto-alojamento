@@ -323,13 +323,13 @@ $valor = $valor[0];
                         if(!isset($_POST['nota'])){
                             $_POST['nota'] = 0;
                         }
-                        if($existe){
+                        if($existe AND $_POST['nota'] <= 5.0 AND $_POST['nota'] >= 0.0){
 
                             INSERT($pdo, "
                                 INSERT INTO avaliacao (codReserva, nota, conteudo, codUtilizador, dataEnvio)
                                 VALUES ($codR, {$_POST['nota']}, '{$_POST['texto']}', {$_SESSION['codUtilizador']}, NOW())
                             ");
-                        }
+                        }else {notificacao('Nota de avaliação invalida');}
                     }
                     ?>
                 </div>
