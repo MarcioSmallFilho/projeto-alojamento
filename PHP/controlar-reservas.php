@@ -8,7 +8,7 @@ if (realpath($_SERVER['SCRIPT_FILENAME']) === realpath(__FILE__)) {
       http_response_code(403);
       exit('Acesso negado.');
   }
-}
+}$f = $_SESSION['filtro'] ?? [];
 ?>
 <form action="" method="post" id="filtro">
       <input type="hidden" name="form_id" value="filtro">
@@ -20,23 +20,28 @@ if (realpath($_SERVER['SCRIPT_FILENAME']) === realpath(__FILE__)) {
         <option value="Recusada">Recusada</option>
         <option value="Bloqueado">Bloqueado</option>
       </select>
-      <input type="number" name="nReservas" min="1" value="<?php echo htmlspecialchars($_POST['nReservas'] ?? '5', ENT_QUOTES, 'UTF-8'); ?>">
+      <input type="number" name="nReservas" min="1" value="<?= htmlspecialchars($f['nReservas'] ?? '5', ENT_QUOTES, 'UTF-8') ?>">
       <input type="submit" value="Filtrar">
     </form>
   <div class="reservas">
   <?php
-      $limite = 15; // valor por defeito
-      if (isset($_POST['nReservas']) && is_numeric($_POST['nReservas']) && (int)$_POST['nReservas'] > 0) {
-        $limite = (int)$_POST['nReservas'];
-      }
-      
+      if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['form_id'] ?? '') === 'filtro') {
+        $_SESSION['filtro'] = $_POST;
+        header('Location: ' . $_SERVER['REQUEST_URI']);
+        exit;
+     }
+
       $filtroReserva = 'Todos';
-      if(isset($_POST['tipoReserva'])){
-        $filtroReserva = $_POST['tipoReserva'];
+      if(isset($f['tipoReserva'])){
+        $filtroReserva = $f['tipoReserva'];
       }
       // ==========================================
       // 2. CONSULTAR AS RESERVAS
       // ==========================================
+
+      if(!isset($f['nReservas'])){
+        $f['nReservas'] = 15;
+      }
 
       $hoje = date('Y-m-d');
       $sql = "
@@ -58,15 +63,15 @@ if (realpath($_SERVER['SCRIPT_FILENAME']) === realpath(__FILE__)) {
           ON reserva.codUtilizador = utilizador.codUtilizador
           inner join alojamento 
           ON reserva.codAlojamento = alojamento.codAlojamento
-          WHERE checkIn > :hoje and reserva.codAlojamento = :cod AND (estadoReserva = :state OR :state = 'Todos')
+          WHERE ativo = 1 AND reserva.codAlojamento = :cod AND (estadoReserva = :state OR :state = 'Todos')
           ORDER BY dataReserva DESC
-          LIMIT $limite
+          LIMIT {$f['nReservas']}
       ";
       $parametros = ['codReserva', 'nomeUtilizador', 'checkIn', 'checkOut', 'dataReserva', 'precoTotal', 'estadoReserva', 'nPessoas' ];
       $stmt = $pdo->prepare($sql);
       $stmt->execute(['hoje' => $hoje, ':cod' => $codAlojamento, ':state' => $filtroReserva]);
       $reservas = $stmt->fetchAll(PDO::FETCH_ASSOC);
-
+      $agora = date('Y-m-d H:i:s');
       //Se existem reservas
       if(!empty($reservas)){
 
@@ -81,9 +86,7 @@ if (realpath($_SERVER['SCRIPT_FILENAME']) === realpath(__FILE__)) {
               echo $valor. '|';
             }
           }
-
-          //Se a reserva estiver em pendente
-          if($reserva['estadoReserva'] == 'Pendente'){
+          if($reserva['estadoReserva'] == 'Pendente'){//Se a reserva estiver em pendente
 
             $reservasAceites = SELECT($pdo, 'SELECT checkIn, checkOut FROM reserva WHERE (estadoReserva = "Aceite" OR estadoReserva = "Bloqueado")  AND codAlojamento = '.$codAlojamento.'');  
             
@@ -97,20 +100,23 @@ if (realpath($_SERVER['SCRIPT_FILENAME']) === realpath(__FILE__)) {
                 }
             }
             
-            if($Sobreposto){
-                echo "<i style='text-decoration: underline;'>Sobreposto: </i> <a href='../PHP/responderPedido.php?request="."Recusada"."&cod=".$reserva['codReserva']."'>Recusar</a> - <a href='../PHP/responderPedido.php?request="."Cancelada"."&cod=".$reserva['codReserva']."'>Apagar</a>";
-            }else{
-                echo "<a href='../PHP/responderPedido.php?request="."Aceite"."&cod=".$reserva['codReserva']."'>Aceitar</a> / <a href='../PHP/responderPedido.php?request="."Recusada"."&cod=".$reserva['codReserva']."'>Recusar</a>";
-            }
-            
+          if($Sobreposto){
+              echo "<i style='text-decoration: underline;'>Sobreposto: </i> <a href='../PHP/responderPedido.php?request="."Recusada"."&cod=".$reserva['codReserva']."'>Recusar</a>";
+          }else{
+              echo "<a href='../PHP/responderPedido.php?request="."Aceite"."&cod=".$reserva['codReserva']."'>Aceitar</a> / <a href='../PHP/responderPedido.php?request="."Recusada"."&cod=".$reserva['codReserva']."'>Recusar</a>";
+          }
           }elseif($reserva['estadoReserva'] == 'Bloqueado'){
-            echo "<i style='text-decoration: underline;'>Bloqueado:</i> <a href='../PHP/responderPedido.php?request="."Cancelada"."&cod=".$reserva['codReserva']."'>Cancelar</a>";
+            echo "";
           }elseif($reserva['estadoReserva'] == 'Aceite'){
             echo "<a href='../PHP/responderPedido.php?request="."Pendente"."&cod=".$reserva['codReserva']."'>Cancelar</a>";
           }elseif($reserva['estadoReserva'] == 'Recusada'){
             echo "<a href='../PHP/responderPedido.php?request="."Pendente"."&cod=".$reserva['codReserva']."'>Anular</a>";
           }
-          echo '</p></div>';
+          if($reserva['checkIn'] < $agora OR $reserva['estadoReserva'] === 'Bloqueado'){
+            echo "<a href='../PHP/responderPedido.php?request=Inativo&cod={$reserva['codReserva']}'>Inativar</a>";
+          }
+          echo '</p>';
+          echo '</div>';
         }
       }else{
         echo '<div class="reserva Pendente" style="display: flex;"><p style="margin: 0px;"> Sem Reservas... </p></div>';

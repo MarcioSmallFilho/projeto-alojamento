@@ -25,7 +25,7 @@ try {
             checkOut,
             dataReserva
         FROM Reserva
-        WHERE checkOut > :hoje AND (estadoReserva = 'Aceite' OR estadoReserva = 'Bloqueado') AND codAlojamento = :cod
+        WHERE ativo = 1 AND checkOut > :hoje AND (estadoReserva = 'Aceite' OR estadoReserva = 'Bloqueado') AND codAlojamento = :cod
         ORDER BY checkIn ASC
     ";
 

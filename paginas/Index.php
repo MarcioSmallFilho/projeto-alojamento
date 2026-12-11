@@ -110,20 +110,24 @@
         </div>
         <div class="avaliacao">
             <?php
-                $avaliacoesBoas = SELECT($pdo, "SELECT * FROM avaliacao inner join reserva on avaliacao.codReserva = reserva.codReserva where reserva.codAlojamento = $codAlojamento order by nota DESC LIMIT 20");
-                $escolhido = $avaliacoesBoas[array_rand($avaliacoesBoas)];
-                echo "<h2>'{$escolhido['conteudo']}'</h2>"
-                ?>
-            <div class="estrelas" role="img">
-                <?php 
+                $avaliacoesBoas = SELECT($pdo, "SELECT * FROM avaliacao inner join reserva on avaliacao.codReserva = reserva.codReserva where reserva.codAlojamento = $codAlojamento AND conteudo != '' order by nota DESC LIMIT 20");
+                if(!empty($avaliacoesBoas)){
+                    $escolhido = $avaliacoesBoas[array_rand($avaliacoesBoas)];
+                    echo "<h2>'{$escolhido['conteudo']}'</h2>";
+
+                    echo '<div class="estrelas" role="img">';
+
                     $nome = SELECT($pdo, "select nomeUtilizador from utilizador where codUtilizador = {$escolhido['codUtilizador']}")[0]['nomeUtilizador'];
                     echo mostrarAvaliacaoEstrelas($escolhido['nota']);
-                 ?>
-            </div>
+                    echo '</div>';
                 
-            <!-- Substituir por uma imagem automaticamente ficará formatado-->
-            <i class="fa-solid fa-circle-user" style="font-size: 50px;"></i>
-            <h3><?php echo $nome ?></h3>
+                //Substituir pela foto de perfil
+                echo "<i class='fa-solid fa-circle-user' style='font-size: 50px;'></i>";
+                echo '<h3>' .  $nome . '</h3>';
+                }else{
+                    echo '<style>.avaliacao{display:none;}</style>';
+                }
+            ?>
         </div>
         <footer>
             <?php
