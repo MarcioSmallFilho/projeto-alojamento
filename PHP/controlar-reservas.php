@@ -22,6 +22,8 @@ if (realpath($_SERVER['SCRIPT_FILENAME']) === realpath(__FILE__)) {
       </select>
       <label for="nReservas_user">Quantidade de registos: </label>
       <input type="number" name="nReservas" min="1" value="<?= htmlspecialchars($f['nReservas'] ?? '15', ENT_QUOTES, 'UTF-8') ?>">
+      <Label>Visibilidade:</Label>
+      <input type="checkbox" name="vis" id="" value="on" <?php echo isset($_POST['vis']) ? 'checked' : ''; ?> >
       <input type="submit" value="Filtrar">
     </form>
   <div class="reservas">
@@ -33,8 +35,12 @@ if (realpath($_SERVER['SCRIPT_FILENAME']) === realpath(__FILE__)) {
      }
 
       $filtroReserva = 'Todos';
+      $filtroVis = 1;
       if(isset($f['tipoReserva'])){
         $filtroReserva = $f['tipoReserva'];
+      }
+      if (isset($f['vis'])){
+        $filtroVis = $f['vis'];
       }
       // ==========================================
       // 2. CONSULTAR AS RESERVAS
@@ -64,13 +70,13 @@ if (realpath($_SERVER['SCRIPT_FILENAME']) === realpath(__FILE__)) {
           ON reserva.codUtilizador = utilizador.codUtilizador
           inner join alojamento 
           ON reserva.codAlojamento = alojamento.codAlojamento
-          WHERE ativo = 1 AND reserva.codAlojamento = :cod AND (estadoReserva = :state OR :state = 'Todos')
+          WHERE ativo = :ativo AND reserva.codAlojamento = :cod AND (estadoReserva = :state OR :state = 'Todos')
           ORDER BY dataReserva DESC
           LIMIT {$f['nReservas']}
       ";
       $parametros = ['codReserva', 'nomeUtilizador', 'checkIn', 'checkOut', 'dataReserva', 'precoTotal', 'estadoReserva', 'nPessoas' ];
       $stmt = $pdo->prepare($sql);
-      $stmt->execute(['hoje' => $hoje, ':cod' => $codAlojamento, ':state' => $filtroReserva]);
+      $stmt->execute(['hoje' => $hoje, ':cod' => $codAlojamento, ':state' => $filtroReserva, ':ativo' => $filtroVis]);
       $reservas = $stmt->fetchAll(PDO::FETCH_ASSOC);
       $agora = date('Y-m-d H:i:s');
       //Se existem reservas
