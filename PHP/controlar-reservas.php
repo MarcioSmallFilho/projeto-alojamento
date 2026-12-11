@@ -113,7 +113,7 @@ if (realpath($_SERVER['SCRIPT_FILENAME']) === realpath(__FILE__)) {
             echo "<a href='../PHP/responderPedido.php?request="."Pendente"."&cod=".$reserva['codReserva']."'>Anular</a>";
           }
           if($reserva['checkIn'] < $agora OR $reserva['estadoReserva'] === 'Bloqueado'){
-            echo "<a href='../PHP/responderPedido.php?request=Inativo&cod={$reserva['codReserva']}'>Inativar</a>";
+            echo "<a href='../PHP/responderPedido.php?request=Inativo&cod={$reserva['codReserva']}'>Esconder</a>";
           }
           echo '</p>';
           echo '</div>';

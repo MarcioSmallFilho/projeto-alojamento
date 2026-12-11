@@ -10,9 +10,10 @@ header{
     padding: 20px;
     font-weight: bolder;
     display: flex;
-    gap: 15px;
+    gap: 10px;
     display: flex;
     align-items: center;
+    font-size: 15px;
 }
 header > a{
     text-decoration: none;
@@ -58,7 +59,7 @@ header > a:hover{
 .perfil{
     margin-left: auto;
     display: flex;
-    gap: 20px;
+    gap: 10px;
 }
 .perfil > a{
     align-self: center;
