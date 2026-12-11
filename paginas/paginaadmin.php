@@ -92,6 +92,7 @@
 
           case 'msg': 
             require_once('../paginas/msg.php') ;
+            require_once('../PHP/avaliacoes.php') ;
             break;
               
           case 'users':

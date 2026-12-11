@@ -149,7 +149,7 @@ footer > span{
     color: white;
     font-weight: bolder;
 }
-#filtro{
+#filtro, #filtro2{
     background-color: color-mix(in srgb, darkcyan , black 10%);
     padding: 5px;
     margin-bottom: 0px;

@@ -338,17 +338,23 @@ $valor = $valor[0];
                     ?>
                 </div>
                 <?php
-                    $avaliacoes = SELECT($pdo, 'SELECT nota, COUNT(*) AS total FROM avaliacao GROUP BY nota;');
-                    $media = SELECT($pdo, 'SELECT ROUND(AVG(nota), 1) AS media FROM avaliacao')[0]['media'];
+                    $media = ['soma' => 0, 'QT' => 0];
+                    $minAva = 3;
+                    $texto = '';
+                    $avaliacoes = SELECT($pdo, "SELECT nota, COUNT(*) AS total FROM avaliacao as a INNER JOIN reserva AS r ON r.codReserva = a.codReserva WHERE codAlojamento = $codAlojamento GROUP BY nota;");
                     $ancora = '#sumarioAvaliacao';
-                    echo '<div class="sumarioAvaliacao" id="sumarioAvaliacao"><div class="avaliacaoMedia">' . $media . '</div><div class="totalAvaliacao">';
+                    echo '<div class="sumarioAvaliacao" id="sumarioAvaliacao">';
 
                     foreach ($avaliacoes as $avaliacao) {
+                        if ($avaliacao['total'] >= $minAva) {
+                            $media['soma'] += $avaliacao['nota'] * $avaliacao['total'];
+                            $media['QT'] += $avaliacao['total'];
+                        }
                         $url = atualizarURL('nota', $avaliacao['nota'], $ancora);
-                        echo '<div onclick="goto(\''. $url .'\')"><h2>' . $avaliacao['nota'] . '</h2><p>' . $avaliacao['total'] . '</p></div>';
+                        $texto .= '<div onclick="goto(\''. $url .'\')"><h2>' . $avaliacao['nota'] . '</h2><p>' . $avaliacao['total'] . '</p></div>';
                     }
                     $url = $_SERVER['PHP_SELF'].$ancora;
-                    echo '</div></div><div class="filtro">
+                    echo '<div class="avaliacaoMedia">' . round($media['soma']/$media['QT'], 1) . '</div><div class="totalAvaliacao">'.$texto.'</div></div><div class="filtro">
                     <button class="btnFiltro" onclick="goto(\''. atualizarURL('recente', 1, $ancora, ['antiga', 'maior', 'menor']) .'\')">Mais recentes</button>
                     <button class="btnFiltro" onclick="goto(\''. atualizarURL('antiga', 1, $ancora, ['recente', 'maior', 'menor']) .'\')">Mais antigas</button>
                     <button class="btnFiltro" onclick="goto(\''. atualizarURL('maior', 1, $ancora, ['menor','recente', 'antiga']) .'\')">Melhor classificação</button>
@@ -358,8 +364,8 @@ $valor = $valor[0];
                 ?>
                 <?php
                     
-                    $filtro = [];
-                    $param = [];
+                    $filtro = ['codAlojamento = :cod'];
+                    $param = [':cod' => $codAlojamento];
                     $ordem = 'nota DESC';
 
                     if (!empty($_GET['nota'])) {$filtro[] = 'nota = :nota'; $param[':nota'] = $_GET['nota'];} 
@@ -374,7 +380,7 @@ $valor = $valor[0];
                     $filtro = ' WHERE ' . implode(' AND ', $filtro);
                 
 
-                    $avaliacoes = SELECT($pdo, "SELECT nomeUtilizador, conteudo, dataEnvio, nota FROM avaliacao AS a INNER JOIN utilizador AS u ON u.codUtilizador = a.codUtilizador$filtro $ordem;", $param);
+                    $avaliacoes = SELECT($pdo, "SELECT nomeUtilizador, conteudo, dataEnvio, nota FROM avaliacao AS a INNER JOIN utilizador AS u INNER JOIN reserva AS r ON u.codUtilizador = a.codUtilizador AND a.codReserva = r.codReserva$filtro $ordem;", $param);
                     echo '<div class="listaAvaliacoes">';
 
                     foreach ($avaliacoes as $avaliacao) {
