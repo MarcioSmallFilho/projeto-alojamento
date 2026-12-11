@@ -22,7 +22,7 @@
     // 2. Limpar o filtro
     if (isset($_GET['limpar'])) {
         unset($_SESSION['filtro']);
-        header('Location: ' . strtok($_SERVER['REQUEST_URI'], '?'));
+        header('Location: ' . atualizarURL(null, null, remover: 'limpar'));
         exit;
     }
 
@@ -39,7 +39,7 @@
     <input type="number" name="codComodo" placeholder="codigo do comodo" min="0"
         value="<?= htmlspecialchars($f['codComodo'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
     <input type="submit" value="Filtrar">
-    <a href="?limpar=1">Limpar filtro</a>
+    <a href="<?= atualizarURL('limpar', 1); ?>">Limpar filtro</a>
 </form>
 
 <?php
@@ -1476,6 +1476,7 @@
 
 
             <button type='submit'>Criar</button>
+            </form>
             </div>";       
     }
 ?>
