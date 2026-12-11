@@ -323,28 +323,58 @@ $valor = $valor[0];
                         if(!isset($_POST['nota'])){
                             $_POST['nota'] = 0;
                         }
-                        if($existe AND $_POST['nota'] <= 5.0 AND $_POST['nota'] >= 0.0){
-
+                        if(!$existe){notificacao('A reserva não existe, ou já foi avaliada');}
+                        elseif($_POST['nota'] > 5.0) {notificacao('A nota não pode ser maior que 5.0');}
+                        elseif($_POST['nota'] < 0.0) {notificacao('A nota não pode ser menor que 0.0');}
+                        elseif($_POST['nota']*10 % 5 != 0) {notificacao('A nota tem de está no intervalo de 0 a 5 de 0.5 em 0.5');}
+                        elseif (!is_bool(verificarTexto($_POST['texto'], conteudo: FALSE))){notificacao(verificarTexto($_POST['texto'], conteudo: FALSE));}
+                        else {
                             INSERT($pdo, "
                                 INSERT INTO avaliacao (codReserva, nota, conteudo, codUtilizador, dataEnvio)
                                 VALUES ($codR, {$_POST['nota']}, '{$_POST['texto']}', {$_SESSION['codUtilizador']}, NOW())
                             ");
-                        }else {notificacao('Nota de avaliação invalida');}
+                        }
                     }
                     ?>
                 </div>
                 <?php
                     $avaliacoes = SELECT($pdo, 'SELECT nota, COUNT(*) AS total FROM avaliacao GROUP BY nota;');
                     $media = SELECT($pdo, 'SELECT ROUND(AVG(nota), 1) AS media FROM avaliacao')[0]['media'];
-                    echo '<div class="sumarioAvaliacao"><div class="avaliacaoMedia">' . $media . '</div><div class="totalAvaliacao">';
+                    $ancora = '#sumarioAvaliacao';
+                    echo '<div class="sumarioAvaliacao" id="sumarioAvaliacao"><div class="avaliacaoMedia">' . $media . '</div><div class="totalAvaliacao">';
 
                     foreach ($avaliacoes as $avaliacao) {
-                        echo '<div><h2>' . $avaliacao['nota'] . '</h2><p>' . $avaliacao['total'] . '</p></div>';
+                        $url = atualizarURL('nota', $avaliacao['nota'], $ancora);
+                        echo '<div onclick="goto(\''. $url .'\')"><h2>' . $avaliacao['nota'] . '</h2><p>' . $avaliacao['total'] . '</p></div>';
                     }
-                    echo '</div></div>';
+                    $url = $_SERVER['PHP_SELF'].$ancora;
+                    echo '</div></div><div class="filtro">
+                    <button class="btnFiltro" onclick="goto(\''. atualizarURL('recente', 1, $ancora, ['antiga', 'maior', 'menor']) .'\')">Mais recentes</button>
+                    <button class="btnFiltro" onclick="goto(\''. atualizarURL('antiga', 1, $ancora, ['recente', 'maior', 'menor']) .'\')">Mais antigas</button>
+                    <button class="btnFiltro" onclick="goto(\''. atualizarURL('maior', 1, $ancora, ['menor','recente', 'antiga']) .'\')">Melhor classificação</button>
+                    <button class="btnFiltro" onclick="goto(\''. atualizarURL('menor', 1, $ancora, ['maior', 'recente', 'antiga']) .'\')">Pior classificação</button>
+                    <button class="btnFiltro" onclick="goto(\''. $url .'\')">Limpar Filtro</button>
+                    </div>';
                 ?>
                 <?php
-                    $avaliacoes = SELECT($pdo, "SELECT nomeUtilizador, conteudo, dataEnvio, nota FROM avaliacao AS a INNER JOIN utilizador AS u ON u.codUtilizador = a.codUtilizador ORDER BY nota DESC;");
+                    
+                    $filtro = [];
+                    $param = [];
+                    $ordem = 'nota DESC';
+
+                    if (!empty($_GET['nota'])) {$filtro[] = 'nota = :nota'; $param[':nota'] = $_GET['nota'];} 
+                    else {$filtro[] = "conteudo != ''";}
+
+                    if (!empty($_GET['recente'])) {$ordem = 'dataEnvio DESC';}
+                    if (!empty($_GET['antiga'])) {$ordem = 'dataEnvio ASC';}
+                    if (!empty($_GET['maior'])) {$ordem = 'nota DESC';}
+                    if (!empty($_GET['menor'])) {$ordem = 'nota ASC';}
+
+                    $ordem = ' ORDER BY ' . $ordem;
+                    $filtro = ' WHERE ' . implode(' AND ', $filtro);
+                
+
+                    $avaliacoes = SELECT($pdo, "SELECT nomeUtilizador, conteudo, dataEnvio, nota FROM avaliacao AS a INNER JOIN utilizador AS u ON u.codUtilizador = a.codUtilizador$filtro $ordem;", $param);
                     echo '<div class="listaAvaliacoes">';
 
                     foreach ($avaliacoes as $avaliacao) {

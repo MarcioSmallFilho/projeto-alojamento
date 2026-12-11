@@ -416,5 +416,33 @@ function mostrarAvaliacaoEstrelas($avaliacao) {
     return $html . '</div>';
 }
 
+function verificarTexto($texto, $limite = 200, $conteudo = TRUE){
+    if (!(strlen($texto) < $limite)) {return "A mensagem é muito longa, maximo $limite characteres";}
+    elseif (empty($texto) AND $conteudo) { return "Precisa de conteudo para mandar a mensagem";}
+    elseif (empty(trim($texto))) { return "A mensagem não pode conter só espaços";}
+    elseif (preg_match_all('/[^\p{Latin}\p{M}0-9!#$@%&\/()=£{}\[\]\'"+*_,.?€| -]/u', $texto, $m)) {
+        $erros = array_unique($m[0]);
+        return "A mensagem não pode conter " . implode(', ', $erros);
+    }
+    return TRUE;
+}
+
+function atualizarURL($parametro, $valor, $ancora = '', $remover = []) {
+    $query = $_GET;
+
+    // Remover parâmetros
+    foreach ((array)$remover as $item) {
+        unset($query[$item]);
+    }
+
+    // Adicionar ou atualizar parâmetro
+    if ($parametro !== null) {
+        $query[$parametro] = $valor;
+    }
+
+    $url = strtok($_SERVER['REQUEST_URI'], '?');
+
+    return $url . (empty($query) ? '' : '?' . http_build_query($query)) . $ancora;
+}
 
 iniciarSessaoSegura();
