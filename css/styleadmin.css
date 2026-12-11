@@ -19,7 +19,7 @@ header > a{
     color: white;
     transition: all ease-in-out 0.2s;
     padding:6px;
-    border-radius: 15px;
+    border-radius: 10px;
     border: 2px solid color-mix(in srgb, darkcyan , black 30%);
     display: flex;
 }
@@ -351,27 +351,6 @@ footer > span{
    COMODIDADES
    ========================================= */
 
-.utilizadores {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    padding: 12px;
-    max-height: 350px;
-    overflow-y: auto;
-    overflow-x: hidden;
-    scrollbar-width: thin;
-    scrollbar-color: darkcyan transparent;
-}
-
-.utilizadores::-webkit-scrollbar {
-    width: 7px;
-}
-
-.utilizadores::-webkit-scrollbar-thumb {
-    background: darkcyan;
-    border-radius: 10px;
-}
-
 /* Cartão da comodidade */
 .comod {
     display: flex;
@@ -492,5 +471,164 @@ div.formulario h2 {
 
     .comod .nome {
         flex: auto;
+    }
+}
+
+
+
+/* =========================================
+   GESTÃO DE UTILIZADORES
+   ========================================= */
+
+.utilizadores {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+
+    max-height: 350px;
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    scrollbar-width: thin;
+    scrollbar-color: darkcyan transparent;
+}
+
+.utilizadores::-webkit-scrollbar {
+    width: 7px;
+}
+
+.utilizadores::-webkit-scrollbar-thumb {
+    background: #8bbbbb;
+    border-radius: 10px;
+}
+
+/* Cartão do utilizador */
+.msg {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 15px;
+
+    background: #ffffff;
+    color: #344b4b;
+
+    border: 1px solid #dce8e8;
+    border-left: 4px solid darkcyan;
+    border-radius: 9px;
+
+    font-size: 0.9rem;
+    font-weight: normal;
+    line-height: 1.5;
+
+    box-shadow: 0 2px 6px rgba(0, 60, 60, 0.05);
+
+    transition: all 0.2s ease;
+}
+
+/* Efeito hover */
+.msg:hover {
+    border-color: #a9cccc;
+    border-left-color: darkcyan;
+    box-shadow: 0 4px 10px rgba(0, 60, 60, 0.10);
+    transform: translateY(-2px);
+}
+
+/* Utilizador banido */
+.msg.ban {
+    background: #fafafa;
+    color: #626262;
+
+    border: 1px solid #e5dada;
+    border-left: 4px solid #b94a48;
+
+    box-shadow: 0 2px 6px rgba(100, 30, 30, 0.04);
+}
+
+.msg.ban:hover {
+    border-color: #d8b5b5;
+    border-left-color: #b94a48;
+}
+
+/* Links de ação */
+.msg a {
+    display: inline-block;
+
+    padding: 6px 12px;
+
+    border-radius: 6px;
+    border: 1px solid #c9dddd;
+
+    background: #f0f7f7;
+    color: #176666;
+
+    font-size: 0.8rem;
+    font-weight: bold;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: all 0.2s ease;
+}
+
+.msg a:hover {
+    background: darkcyan;
+    color: white;
+    border-color: darkcyan;
+}
+
+/* Banir */
+.msg a[href*="request=1"] {
+    background: #fff5f4;
+    color: #a94442;
+    border-color: #ebcccc;
+}
+
+.msg a[href*="request=1"]:hover {
+    background: #a94442;
+    color: white;
+    border-color: #a94442;
+}
+
+/* Desbanir */
+.msg a[href*="request=0"] {
+    background: #f1f8f3;
+    color: #34734a;
+    border-color: #c9dfce;
+}
+
+.msg a[href*="request=0"]:hover {
+    background: #34734a;
+    color: white;
+    border-color: #34734a;
+}
+
+/* Enviar mensagem */
+.msg a[href*="msg=1"] {
+    background: #f1f5fa;
+    color: #42658a;
+    border-color: #d0dce9;
+}
+
+.msg a[href*="msg=1"]:hover {
+    background: #42658a;
+    color: white;
+    border-color: #42658a;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .msg {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 13px;
+    }
+
+    .msg a {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
     }
 }

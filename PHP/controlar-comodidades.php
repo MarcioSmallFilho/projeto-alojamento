@@ -71,9 +71,9 @@
         foreach($comodidades as $comod){
             $apagar = "<a href='../PHP/responderComodidade.php?cod={$comod['codComodidade']}&request=apagar'>Apagar</a>";
             if($comod['codComodo'] != NULL){
-                echo "<div class='comod'><i class='fa-solid fa-{$comod['iconeComodidade']}'></i>(". $comod['nomeComodidade'] . ") Quarto: " . $comod['codComodo'] ."<a href='paginaadmin.php?secao=comodi&quarto={$comod['codComodo']}'> Adicionar uma comodidade a este quarto</a> | $apagar</div>"; 
+                echo "<div class='comod'><i class='fa-solid fa-{$comod['iconeComodidade']}'></i>(". $comod['nomeComodidade'] . ") Quarto: " . $comod['codComodo'] ."<a href='paginaadmin.php?secao=comodi&quarto={$comod['codComodo']}'> Adicionar uma comodidade a este quarto</a> $apagar</div>"; 
             }else{
-                echo "<div class='comod'><i class='fa-solid fa-{$comod['iconeComodidade']}'></i>(". $comod['nomeComodidade'] . ") "."<a href='paginaadmin.php?secao=comodi&quarto={$comod['codComodo']}'> Adicionar uma comodidade ao Alojamento</a> | $apagar</div>"; 
+                echo "<div class='comod'><i class='fa-solid fa-{$comod['iconeComodidade']}'></i>(". $comod['nomeComodidade'] . ") "."<a href='paginaadmin.php?secao=comodi&quarto={$comod['codComodo']}'> Adicionar uma comodidade ao Alojamento</a> $apagar</div>"; 
             }
         }
             
