@@ -364,7 +364,7 @@ $valor = $valor[0];
                 ?>
                 <?php
                     
-                    $filtro = ['codAlojamento = :cod'];
+                    $filtro = ['codAlojamento = :cod', 'visibilidade = 1'];
                     $param = [':cod' => $codAlojamento];
                     $ordem = 'nota DESC';
 
