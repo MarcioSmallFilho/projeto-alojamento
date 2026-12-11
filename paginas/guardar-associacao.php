@@ -447,9 +447,9 @@ $camposFormulario = [
         <?php
             $condicao = ['ia.codAlojamento = :cod'];
             $param = [':cod' => $codAlojamento];
-            echo '<div class="formulario maximo"><h2>Associações</h2><div>';
+            echo '<div class="formulario maximo"><h2>Associações</h2><div  style="gap: 15px;">';
             echo '
-            <form method=\'GET\'>
+            <form method=\'GET\' >
                 <input type="text" name="filtroSecao" placeholder="Escreva uma secao...">
                 <input type="hidden" name="secao" value="imagens">
                 <input type="hidden" name="Filtro" value="ativo">
@@ -461,20 +461,20 @@ $camposFormulario = [
             }
             $associacoes = SELECT($pdo, 'SELECT * FROM imagem AS i INNER JOIN secao AS s INNER JOIN imagemassociacao AS ia ON i.codImagem = ia.codImagem AND s.idSecao = ia.idSecao WHERE '. implode(' AND ', $condicao) .';', $param);
             if (empty($associacoes)){
-                echo '<p>Não tem associações, então por condolencia poderia pesquisar outra secao caro mó senhor...</p>';
+                echo '<div class="msg">Não tem associações, então por condolencia poderia pesquisar outra secao caro mó senhor...</div>';
             }
             foreach($associacoes as $associacao){
                 // Endereço da imagem no mesmo formato que o elFinder devolve
                 $urlImagem = '/sites/projeto-alojamento/' . implode('/', array_map('rawurlencode', explode('/', (string) $associacao['caminho'])));
 
-                echo '<p><a href="#formAssociar" class="mudar"'
+                echo '<div class="msg"><a href="#formAssociar" class="mudar"'
                     . ' data-alojamento="' . (int) ($associacao['codAlojamento'] ?? $codAlojamento) . '"'
                     . ' data-secao="' . (int) $associacao['idSecao'] . '"'
                     . ' data-caminho="' . assocEscapar($urlImagem) . '"'
                     . ' data-ordem="' . (int) $associacao['ordem'] . '"'
                     . ' data-destaque="' . (int) ($associacao['destaque'] ?? 0) . '"'
                     . '>Mudar</a>'
-                    . '|Nome: "' . assocEscapar($associacao['nomeOriginal']) . '"|Seção: "' . assocEscapar($associacao['nomeSecao']) . '"|Ordem: "' . (int) $associacao['ordem'] . '"|</p>';
+                    . '|Nome: "' . assocEscapar($associacao['nomeOriginal']) . '"|Seção: "' . assocEscapar($associacao['nomeSecao']) . '"|Ordem: "' . (int) $associacao['ordem'] . '"|</div>';
             }
             echo '</div></div>';
         ?>
