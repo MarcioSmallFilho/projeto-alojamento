@@ -1475,7 +1475,7 @@
                 </select>'."
 
 
-            <button type='submit'>Enviar</button>
+            <button type='submit'>Criar</button>
             </div>";       
     }
 ?>
