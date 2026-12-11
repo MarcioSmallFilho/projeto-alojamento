@@ -14,6 +14,7 @@
 <hr>
 <form action="" method="post" id="filtro2">
         <input type="hidden" name="form_id" value="filtro">
+        <label for="nReservas_user">Quantidade de registos: </label>
         <input type="number" name="nReservas_msg" min="1" value="<?php echo htmlspecialchars($_POST['nReservas_msg'] ?? '5', ENT_QUOTES, 'UTF-8'); ?>">
         <input type="submit" value="Filtrar">
         <?= "<a href='".atualizarURL('novo', 1, '#formulario', ['codComodo'])."'>Adicionar Comodo</a>" ?>

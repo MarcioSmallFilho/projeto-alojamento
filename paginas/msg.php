@@ -15,7 +15,7 @@
         <input type="hidden" name="form_id" value="filtro">
         <Label>Banido:</Label>
         <input type="checkbox" name="ban" id="" value="on" <?php echo isset($_POST['ban']) ? 'checked' : ''; ?> >
-        <label for="nReservas_user">Qualtidade de registos: </label>
+        <label for="nReservas_user">Quantidade de registos: </label>
         <input type="number" name="nReservas_msg" min="1" value="<?php echo htmlspecialchars($_POST['nReservas_msg'] ?? '5', ENT_QUOTES, 'UTF-8'); ?>">
         <input type="submit" value="Filtrar">
     </form>
