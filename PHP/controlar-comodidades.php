@@ -31,6 +31,7 @@
 
 <form action="" method="post" id="filtro">
     <input type="hidden" name="form_id" value="filtro">
+    <label for="nReservas_user">Qualtidade de registos: </label>
     <input type="number" name="nReservas_user" min="1"
         value="<?= htmlspecialchars($f['nReservas_user'] ?? '15', ENT_QUOTES, 'UTF-8') ?>">
     <input type="text" name="nomeComodidade" placeholder="nome da comodidade"
@@ -71,7 +72,7 @@
         foreach($comodidades as $comod){
             $apagar = "<a href='../PHP/responderComodidade.php?cod={$comod['codComodidade']}&request=apagar'>Apagar</a>";
             if($comod['codComodo'] != NULL){
-                echo "<div class='comod'><i class='fa-solid fa-{$comod['iconeComodidade']}'></i>(". $comod['nomeComodidade'] . ") Quarto: " . $comod['codComodo'] ."<a href='paginaadmin.php?secao=comodi&quarto={$comod['codComodo']}'> Adicionar uma comodidade a este quarto</a> $apagar</div>"; 
+                echo "<div class='comod'><i class='fa-solid fa-{$comod['iconeComodidade']}'></i>(". $comod['nomeComodidade'] . ") Comodo: " . $comod['codComodo'] ."<a href='paginaadmin.php?secao=comodi&quarto={$comod['codComodo']}'> Adicionar uma comodidade a este quarto</a> $apagar</div>"; 
             }else{
                 echo "<div class='comod'><i class='fa-solid fa-{$comod['iconeComodidade']}'></i>(". $comod['nomeComodidade'] . ") "."<a href='paginaadmin.php?secao=comodi&quarto={$comod['codComodo']}'> Adicionar uma comodidade ao Alojamento</a> $apagar</div>"; 
             }
