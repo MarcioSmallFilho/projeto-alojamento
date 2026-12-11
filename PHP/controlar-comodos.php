@@ -16,6 +16,7 @@
         <input type="hidden" name="form_id" value="filtro">
         <input type="number" name="nReservas_msg" min="1" value="<?php echo htmlspecialchars($_POST['nReservas_msg'] ?? '5', ENT_QUOTES, 'UTF-8'); ?>">
         <input type="submit" value="Filtrar">
+        <?= "<a href='".atualizarURL('novo', 1, '#formulario', ['codComodo'])."'>Adicionar Comodo</a>" ?>
     </form>
 <?php
     $limite = 5; // valor por defeito
@@ -27,13 +28,13 @@
     echo '<div class="mensagens">';
     if (!empty($comodos)) {
         foreach ($comodos as $comodo) {
-            echo "<div class='msg'>(" . $comodo['codComodo'] . ") ". $comodo['nomeComodo'] .": <br>\"". $comodo['sobreComodo'] ."\" <a href='".atualizarURL('codComodo', $comodo['codComodo'], '#formulario', ['novo'])."'>a</a></div>";
+            echo "<div class='msg'>(" . $comodo['codComodo'] . ") ". $comodo['nomeComodo'] .": <br>\"". $comodo['sobreComodo'] ."\" <a href='".atualizarURL('codComodo', $comodo['codComodo'], '#formulario', ['novo'])."'><i class=\"fa-solid fa-pen\"></i></a></div>";
         }
     }
     else {
         echo "<div class='msg'>Nenhum comodo...</div>";
     }
-    echo '</div>'. "<a href='".atualizarURL('novo', 1, '#formulario', ['codComodo'])."'>Adicionar Comodo</a>";
+    echo '</div>';
 
     if (isset($_GET['codComodo']) AND !empty($_GET['codComodo'])) {
     $codigo = $_GET['codComodo'];
@@ -50,7 +51,7 @@
             <label for="titulo">Nome do comodo:</label>
             <input type="text" name="nomeComodo" value="'. $comodo['nomeComodo'] .'" placeholder="Escreva um nome...">
 
-            <label for="titulo">Sobre do comodo:</label>
+            <label for="titulo">Sobre o comodo:</label>
             <textarea name="sobreComodo" placeholder="Escreva um sobre..." required>'.$comodo['sobreComodo'].'</textarea>
 
             <button type="submit" name="TipoComodo" value="m">Atualizar</button>
@@ -71,7 +72,7 @@
             <label for="titulo">Nome do comodo:</label>
             <input type="text" name="nomeComodo" placeholder="Escreva um nome...">
 
-            <label for="titulo">Sobre do comodo:</label>
+            <label for="titulo">Sobre o comodo:</label>
             <textarea name="sobreComodo" placeholder="Escreva um sobre..." required></textarea>
 
             <button type="submit" name="TipoComodo" value="n">Criar</button>
