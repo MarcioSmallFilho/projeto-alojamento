@@ -33,6 +33,7 @@
     <input type="hidden" name="form_id" value="filtro">
     <label>Banido:</label>
     <input type="checkbox" name="ban" value="on" <?= !empty($f['ban']) ? 'checked' : '' ?>>
+    <label for="nReservas_user">Qualtidade de registos: </label>
     <input type="number" name="nReservas_user" min="1"
         value="<?= htmlspecialchars($f['nReservas_user'] ?? '5', ENT_QUOTES, 'UTF-8') ?>">
     <input type="text" name="nome_utilizador" placeholder="nome de utilizador"
@@ -81,7 +82,7 @@
                 echo "<a href='../PHP/responderBan.php?request=1&cod=".$user['codUtilizador']."'>Banir</a>";
             }
             echo " <a href='paginaadmin.php?secao=users&msg=1&cod=".$user['codUtilizador']."'>Enviar Mensagem</a> </div>";
-        }
+        }                                       
     }else{
         echo "<div class='msg'>Nenhum Utilizador...</div>";
     }

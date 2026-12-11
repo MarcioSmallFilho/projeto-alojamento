@@ -633,3 +633,248 @@ div.formulario h2 {
         text-align: center;
     }
 }
+
+
+
+/* =========================================
+   FILTROS - FILTRO E FILTRO2
+   ========================================= */
+
+form[id="filtro"],
+form[id="filtro2"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+
+    padding: 14px 16px;
+    margin-bottom: 12px;
+
+    background: linear-gradient(135deg, #ffffff, #eaf5f5);
+
+    border: 1px solid #c5dddd;
+    border-left: 5px solid darkcyan;
+    border-radius: 10px;
+
+    box-shadow: 0 3px 8px rgba(0, 80, 80, 0.07);
+}
+
+/* =========================================
+   CAMPOS DE TEXTO E NÚMEROS
+   ========================================= */
+
+form[id="filtro"] input[type="text"],
+form[id="filtro"] input[type="number"],
+form[id="filtro2"] input[type="text"],
+form[id="filtro2"] input[type="number"] {
+    padding: 9px 12px;
+
+    background: white;
+    color: #234747;
+
+    border: 1px solid #c5dada;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 0.85rem;
+
+    outline: none;
+    transition: all 0.2s ease;
+}
+
+/* Larguras dos campos */
+form[id="filtro"] input[name="nReservas_user"],
+form[id="filtro2"] input[name="nReservas_user"] {
+    width: 65px;
+}
+
+form[id="filtro"] input[name="nomeComodidade"],
+form[id="filtro2"] input[name="nomeComodidade"] {
+    min-width: 180px;
+    flex: 1;
+}
+
+form[id="filtro"] input[name="codComodo"],
+form[id="filtro2"] input[name="codComodo"] {
+    width: 130px;
+}
+
+/* Foco */
+form[id="filtro"] input:focus,
+form[id="filtro2"] input:focus,
+form[id="filtro"] select:focus,
+form[id="filtro2"] select:focus {
+    border-color: darkcyan;
+    box-shadow: 0 0 0 3px rgba(0, 139, 139, 0.12);
+}
+
+/* Placeholder */
+form[id="filtro"] input::placeholder,
+form[id="filtro2"] input::placeholder {
+    color: #8a9e9e;
+}
+
+/* =========================================
+   SELECT
+   ========================================= */
+
+form[id="filtro"] select,
+form[id="filtro2"] select {
+    padding: 11px 38px 11px 13px;
+
+    background-color: #ffffff;
+    color: #234747;
+
+    border: 1px solid #c5dddd;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 0.9rem;
+
+    cursor: pointer;
+    outline: none;
+
+    appearance: none;
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%23006666' stroke-width='2' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+    background-repeat: no-repeat;
+    background-position: right 13px center;
+    background-size: 16px;
+
+    box-shadow: 0 2px 5px rgba(0, 80, 80, 0.04);
+
+    transition: all 0.2s ease;
+}
+
+form[id="filtro"] select:hover,
+form[id="filtro2"] select:hover {
+    border-color: darkcyan;
+    background-color: #f8fcfc;
+}
+
+/* Opções */
+form[id="filtro"] select option,
+form[id="filtro2"] select option {
+    padding: 10px;
+    background-color: white;
+    color: #234747;
+}
+
+/* Grupos */
+form[id="filtro"] select optgroup,
+form[id="filtro2"] select optgroup {
+    background-color: #eaf5f5;
+    color: darkcyan;
+    font-weight: bold;
+}
+
+/* Select desativado */
+form[id="filtro"] select:disabled,
+form[id="filtro2"] select:disabled {
+    background-color: #eeeeee;
+    color: #999999;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+/* =========================================
+   BOTÃO FILTRAR
+   ========================================= */
+
+form[id="filtro"] input[type="submit"],
+form[id="filtro2"] input[type="submit"] {
+    padding: 9px 18px;
+
+    background: darkcyan;
+    color: white;
+
+    border: 1px solid darkcyan;
+    border-radius: 7px;
+
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+form[id="filtro"] input[type="submit"]:hover,
+form[id="filtro2"] input[type="submit"]:hover {
+    background: #006666;
+    border-color: #006666;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   LIMPAR FILTRO
+   ========================================= */
+
+form[id="filtro"] a,
+form[id="filtro2"] a {
+    padding: 8px 12px;
+
+    background: #fff5f4;
+    color: #a94442;
+
+    border: 1px solid #ebcccc;
+    border-radius: 7px;
+
+    font-size: 0.82rem;
+    font-weight: bold;
+    text-decoration: none;
+
+    transition: all 0.2s ease;
+}
+
+form[id="filtro"] a:hover,
+form[id="filtro2"] a:hover {
+    background: #a94442;
+    color: white;
+    border-color: #a94442;
+}
+
+/* =========================================
+   CHECKBOX
+   ========================================= */
+
+form[id="filtro"] input[type="checkbox"],
+form[id="filtro2"] input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+
+    accent-color: darkcyan;
+    cursor: pointer;
+}
+
+/* =========================================
+   RESPONSIVIDADE
+   ========================================= */
+
+@media (max-width: 600px) {
+    form[id="filtro"],
+    form[id="filtro2"] {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 12px;
+    }
+
+    form[id="filtro"] input[type="text"],
+    form[id="filtro"] input[type="number"],
+    form[id="filtro2"] input[type="text"],
+    form[id="filtro2"] input[type="number"],
+    form[id="filtro"] select,
+    form[id="filtro2"] select {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    form[id="filtro"] input[type="submit"],
+    form[id="filtro2"] input[type="submit"],
+    form[id="filtro"] a,
+    form[id="filtro2"] a {
+        text-align: center;
+        box-sizing: border-box;
+    }
+}
