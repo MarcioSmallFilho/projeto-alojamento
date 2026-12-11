@@ -22,7 +22,7 @@
     // 2. Limpar o filtro
     if (isset($_GET['limpar'])) {
         unset($_SESSION['filtro']);
-        header('Location: ' . strtok($_SERVER['REQUEST_URI'], '?'));
+        header('Location: ' . atualizarURL(null, null, remover: 'limpar'));
         exit;
     }
 
@@ -32,13 +32,13 @@
 <form action="" method="post" id="filtro">
     <input type="hidden" name="form_id" value="filtro">
     <input type="number" name="nReservas_user" min="1"
-        value="<?= htmlspecialchars($f['nReservas_user'] ?? '5', ENT_QUOTES, 'UTF-8') ?>">
+        value="<?= htmlspecialchars($f['nReservas_user'] ?? '15', ENT_QUOTES, 'UTF-8') ?>">
     <input type="text" name="nomeComodidade" placeholder="nome da comodidade"
         value="<?= htmlspecialchars($f['nomeComodidade'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
     <input type="number" name="codComodo" placeholder="codigo do comodo" min="0"
         value="<?= htmlspecialchars($f['codComodo'] ?? '', ENT_QUOTES, 'UTF-8') ?>">
     <input type="submit" value="Filtrar">
-    <a href="?limpar=1">Limpar filtro</a>
+    <a href="<?= atualizarURL('limpar', 1); ?>">Limpar filtro</a>
 </form>
 
 <?php

@@ -427,7 +427,7 @@ function verificarTexto($texto, $limite = 200, $conteudo = TRUE){
     return TRUE;
 }
 
-function atualizarURL($parametro, $valor, $ancora = '', $remover = []) {
+function atualizarURL($parametro = null, $valor = null, $ancora = '', $remover = []) {
     $query = $_GET;
 
     // Remover parâmetros
@@ -438,6 +438,26 @@ function atualizarURL($parametro, $valor, $ancora = '', $remover = []) {
     // Adicionar ou atualizar parâmetro
     if ($parametro !== null) {
         $query[$parametro] = $valor;
+    }
+
+    $url = strtok($_SERVER['REQUEST_URI'], '?');
+
+    return $url . (empty($query) ? '' : '?' . http_build_query($query)) . $ancora;
+}
+
+function atualizarURLPlural($parametros = null, $ancora = '', $remover = []){
+    $query = $_GET;
+
+    // Remover parâmetros
+    foreach ((array)$remover as $item) {
+        unset($query[$item]);
+    }
+
+    // Adicionar ou atualizar parâmetro
+    if ($parametros !== null) {
+        foreach ($parametros as $parametro => $valor){
+            $query[$parametro] = $valor;
+        }
     }
 
     $url = strtok($_SERVER['REQUEST_URI'], '?');

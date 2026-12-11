@@ -108,6 +108,7 @@
           
           case 'comodi':
             require_once('../PHP/controlar-comodidades.php');
+            require_once('../PHP/controlar-comodos.php') ;
             break;
 
           default:
