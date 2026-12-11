@@ -15,6 +15,8 @@
     <link rel="stylesheet" href="../css/styleadmin.css">
     <script src="../script/imagens-dinamicas.js" defer></script>
     <script src="../script/script.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
 </head>
   <script>
   function atualizarRelogio() {
@@ -48,9 +50,10 @@
   <a href="paginaadmin.php?secao=elfinder">Gerir ElFinder</a>
   <a href="paginaadmin.php?secao=msg">Gerir Mensagens</a>
   <a href="paginaadmin.php?secao=users">Gerir Utilizadores</a>
+   <a href="paginaadmin.php?secao=comodi">Gerir Comodidades</a>
 
   
-  <div class="perfil">
+  <div class="perfil" onclick="goto('paginaadmin.php')">
     <a href="../PHP/logout.php"> Sair</a>
     <p><?php echo $_SESSION['nomeUtilizador'];?> [<?php echo SELECT($pdo, 'SELECT paisOrigem from utilizador where codUtilizador = :cod', [':cod' => $_SESSION['codUtilizador']])[0]['paisOrigem'] ?>]</p>
   </div>
@@ -67,6 +70,10 @@
     if(isset($_SESSION['aviso'])){
       notificacao($_SESSION['aviso'], "aviso");
       unset($_SESSION['aviso']);
+    }
+    if(isset($_SESSION['sucesso'])){
+      notificacao($_SESSION['sucesso'], "sucesso");
+      unset($_SESSION['sucesso']);
     }
 
       // Define uma secção padrão caso nenhuma seja escolhida
@@ -96,6 +103,10 @@
               
           case 'users':
             require_once('../PHP/controlar-utilizadores.php');
+            break;
+          
+          case 'comodi':
+            require_once('../PHP/controlar-comodidades.php');
             break;
 
           default:

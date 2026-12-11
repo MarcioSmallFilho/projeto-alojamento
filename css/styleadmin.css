@@ -1,6 +1,9 @@
 body{
-    margin: 0px;
     font-family: 'Courier New', Courier, monospace;
+    display: flex;    
+    flex-direction: column;
+    min-height: 100vh; /* garante pelo menos a altura da viewport */
+    margin: 0;
 }
 header{
     background-color:darkcyan;
@@ -15,7 +18,7 @@ header > a{
     text-decoration: none;
     color: white;
     transition: all ease-in-out 0.2s;
-    padding:9px;
+    padding:6px;
     border-radius: 15px;
     border: 2px solid color-mix(in srgb, darkcyan , black 30%);
     display: flex;
@@ -26,13 +29,8 @@ header > a:hover{
 }
 .reservas{
     padding: 7px;
-}
-.reserva{
-    padding: 15px;
-    font-weight: bolder;
-    color: black;
-    margin-top: 5px;
-    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
 }
 .Pendente{
     background-color: color-mix(in srgb, white , black 10%);
@@ -128,7 +126,9 @@ div.formulario > div > p{
 .formularios {
     display: flex;
 }
-
+.pagina{
+    flex:1;
+}
 .mensagem {
     text-align: center;
     margin: 0px;
@@ -142,7 +142,6 @@ footer{
     display: flex;
     gap: 15px;
     display: flex;
-    align-items: center;
     margin-top: auto;
 }
 footer > span{
@@ -163,19 +162,149 @@ footer > span{
     scrollbar-gutter: stable;   /* evita o "salto" quando a barra aparece */
     scrollbar-width: thin;      /* Firefox */
 }
-.reserva{
-    padding: 15px;
-    font-weight: bolder;
-    color: black;
-    margin-top: 5px;
-    border-radius: 15px;
-    flex-shrink: 0;             /* sem isto os cartões encolhiam em vez de dar scroll */
-    flex-wrap: wrap;            /* texto longo quebra a linha */
-    gap: 6px;
-}
 
 .reservas::-webkit-scrollbar{ width: 8px; }
 .reservas::-webkit-scrollbar-thumb{ background: #bbb; border-radius: 4px; }
+
+/* ==========================================================
+   CARDS DE RESERVA
+   A faixa à esquerda indica o estado. As ações ficam à direita,
+   centradas na vertical, com a cor da ação que fazem.
+   ========================================================== */
+
+.reserva{
+    --estado: #8a8a8a;
+    --fundo: color-mix(in srgb, white, #8a8a8a 8%);
+
+    padding: 10px 16px;
+    margin-top: 6px;
+    font-size: .9rem;
+    font-weight: normal;
+    color: #222;
+    background-color: var(--fundo);
+    border: 1px solid color-mix(in srgb, var(--estado), white 75%);
+    border-left: 4px solid var(--estado);
+    border-radius: 8px;
+    flex-shrink: 0;             /* sem isto os cartões encolhiam em vez de dar scroll */
+    align-items: center;
+}
+
+/* ---- Estados ---- */
+.reserva.Pendente{
+    --estado: #d99a00;
+    --fundo: color-mix(in srgb, white, #d99a00 6%);
+}
+.reserva.Aceite{
+    --estado: #2e8b57;
+    --fundo: color-mix(in srgb, white, #2e8b57 8%);
+}
+.reserva.Recusada{
+    --estado: #c0392b;
+    --fundo: color-mix(in srgb, white, #c0392b 7%);
+}
+.reserva.Bloqueado{
+    --estado: #3a3a3a;
+    --fundo: #4a4f52;
+    color: white;
+    border-color: #3a3a3a;
+}
+
+/* ---- Linha do cartão: texto à esquerda, ações à direita, tudo centrado ---- */
+.reserva > p{
+    flex: 1 1 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    min-height: 28px;           /* cartões com e sem botões ficam com a mesma altura */
+    margin: 0;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+.reserva.Bloqueado > p{
+    color: white;
+}
+
+/* O primeiro elemento (etiqueta ou botão) empurra as ações para a direita */
+.reserva > p > a:first-child,
+.reserva > p > i:first-child{
+    margin-left: auto;
+}
+
+/* Em ecrãs largos o texto encolhe (e quebra) em vez de empurrar os botões para baixo */
+@media (min-width: 700px){
+    .reserva > p{
+        flex-wrap: nowrap;
+    }
+    .reserva > p > a,
+    .reserva > p > i{
+        flex-shrink: 0;
+        white-space: nowrap;
+    }
+}
+
+/* ---- Etiqueta "Sobreposto:" / "Bloqueado:" ---- */
+.reserva i{
+    padding: 1px 8px;
+    font-style: normal;
+    font-size: .75rem;
+    font-weight: bold;
+    border-radius: 4px;
+    background-color: #ffe29a;
+    color: #5a3d00;
+    text-decoration: none !important;   /* anula o underline inline do PHP */
+}
+.reserva.Bloqueado i{
+    background-color: #d9dcde;
+    color: #2b2b2b;
+}
+
+/* ---- Botões de ação ---- */
+.reserva a{
+    --acao: darkcyan;
+    padding: 3px 12px;
+    font-size: .78rem;
+    font-weight: bold;
+    line-height: 1.4;
+    color: white;
+    text-decoration: none;
+    background-color: var(--acao);
+    border-radius: 6px;
+    transition: background-color ease-in-out .2s;
+}
+.reserva a:hover{
+    background-color: color-mix(in srgb, var(--acao), black 20%);
+}
+.reserva a:focus-visible{
+    outline: 3px solid color-mix(in srgb, var(--acao), white 40%);
+    outline-offset: 2px;
+}
+
+/* Cor de cada botão consoante a ação (lida do link) */
+.reserva a[href*="request=Aceite"]   { --acao: #2e8b57; }
+.reserva a[href*="request=Recusada"] { --acao: #c0392b; }
+.reserva a[href*="request=Cancelada"]{ --acao: #7a1f16; }
+.reserva a[href*="request=Pendente"] { --acao: #6b7478; }
+
+/* "Inativar" aparece em todos os cartões: botão só com contorno,
+   para se distinguir das ações de aceitar / recusar / cancelar */
+.reserva a[href*="request=Inativo"]{
+    --acao: #6b7478;
+    margin-left: 6px;
+    color: var(--acao);
+    background-color: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--acao);   /* contorno sem alterar o tamanho */
+}
+.reserva a[href*="request=Inativo"]:hover{
+    color: white;
+    background-color: var(--acao);
+}
+.reserva.Bloqueado a[href*="request=Inativo"]{
+    --acao: #d9dcde;
+}
+.reserva.Bloqueado a[href*="request=Inativo"]:hover{
+    color: #2b2b2b;
+}
 
 .mensagens, .utilizadores{
     display: flex;
@@ -204,4 +333,164 @@ footer > span{
 }
 .notificacao > a{
     color: white;
+}
+
+@font-face {
+  font-family: "FA Icones";
+  font-style: normal;
+  font-weight: 900;
+  font-display: block;
+  src: url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/webfonts/fa-solid-900.woff2") format("woff2");
+  unicode-range: U+E000-F8FF;           /* só os ícones usam esta fonte */
+}
+.select-icones { font-family: "FA Icones", "Segoe UI", system-ui, sans-serif; }
+
+
+
+/* =========================================
+   COMODIDADES
+   ========================================= */
+
+.utilizadores {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px;
+    max-height: 350px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: darkcyan transparent;
+}
+
+.utilizadores::-webkit-scrollbar {
+    width: 7px;
+}
+
+.utilizadores::-webkit-scrollbar-thumb {
+    background: darkcyan;
+    border-radius: 10px;
+}
+
+/* Cartão da comodidade */
+.comod {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 15px;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #ffffff,
+        #eaf5f5
+    );
+
+    color: #234747;
+    font-weight: normal;
+    font-size: 0.95rem;
+
+    border: 1px solid #c5dddd;
+    border-left: 5px solid darkcyan;
+
+    box-shadow: 0 3px 8px rgba(0, 80, 80, 0.08);
+
+    transition: all 0.25s ease;
+}
+
+/* Efeito ao passar o rato */
+.comod:hover {
+    transform: translateX(4px);
+    box-shadow: 0 5px 14px rgba(0, 80, 80, 0.16);
+    border-color: darkcyan;
+}
+
+/* Código da comodidade */
+.comod .codigo {
+    font-size: 0.8rem;
+    font-weight: bold;
+    color: darkcyan;
+    background-color: #d5eeee;
+    padding: 5px 9px;
+    border-radius: 7px;
+}
+
+/* Nome da comodidade */
+.comod .nome {
+    font-weight: bold;
+    color: #174b4b;
+    flex: 1;
+}
+
+/* Informação do quarto */
+.comod .quarto {
+    font-size: 0.85rem;
+    color: #647777;
+}
+
+/* Links de ação */
+.comod a {
+    text-decoration: none;
+    color: darkcyan;
+    font-size: 0.85rem;
+    font-weight: bold;
+
+    padding: 7px 11px;
+    border-radius: 7px;
+
+    background-color: #d9eeee;
+
+    transition: all 0.2s ease;
+}
+
+.comod a:hover {
+    background-color: darkcyan;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Link para apagar */
+.comod a[href*="request=apagar"] {
+    color: #b83232;
+    background-color: #ffe5e5;
+}
+
+.comod a[href*="request=apagar"]:hover {
+    color: white;
+    background-color: #c0392b;
+}
+
+/* Mensagem sem comodidades */
+.comod:has(:only-child) {
+    justify-content: center;
+}
+
+/* Formulário de criação */
+div.formulario .formulario {
+    border-radius: 0 0 12px 12px;
+}
+
+div.formulario h2 {
+    border-radius: 12px 12px 0 0;
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    .comod {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 13px;
+    }
+
+    .comod a {
+        width: 100%;
+        box-sizing: border-box;
+        text-align: center;
+    }
+
+    .comod .nome {
+        flex: auto;
+    }
 }
