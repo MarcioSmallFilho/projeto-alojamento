@@ -27,7 +27,8 @@ if(isset($deQuem)){
     if($estadoRecebido == 'Inativo'){
         INSERT($pdo, "UPDATE reserva SET ativo = 0 WHERE codReserva = {$Codigo}; ");
     }else{
-        if($reserva['checkIn'] > $agora){
+        if (strtotime($reserva['checkIn']) > strtotime($agora)){
+            
             if($estadoRecebido == 'Aceite'){
                 $reservasAceites = SELECT($pdo, 'SELECT checkIn, checkOut FROM reserva WHERE (estadoReserva = "Aceite" OR estadoReserva = "Bloqueado")  AND codAlojamento = '.$codAlojamento.'');  
 
@@ -45,7 +46,7 @@ if(isset($deQuem)){
                     enviarEmail(['smallmarcio48@gmail.com','Equipe Adm'], $reserva['emailUtilizador'], 'Atualização de status da sua reserva', "<h1>A sua reserva foi Aceite</h1><p>A sua reserva ". $reserva['checkIn'] . " | " . $reserva['checkOut'] . " Está:\t<b>" . $reserva['estadoReserva'] . "</b></p><p>Tenha uma otima estadia.</p>");
 
                 }else{
-                    $_SESSION['erro'] = 'A reserva estava bloqueada';
+                    $_SESSION['erro'] = 'A reserva está sobreposta';
                 }
             }else{
                 INSERT($pdo, "UPDATE reserva SET estadoReserva = '{$estadoRecebido}' WHERE codReserva = {$Codigo}; ");
@@ -58,6 +59,8 @@ if(isset($deQuem)){
 
                 enviarEmail(['smallmarcio48@gmail.com','Equipe Adm'], $reserva['emailUtilizador'], 'Atualização de status da sua reserva', $mensagem);
             }
+        }else{
+           $_SESSION['erro'] = 'Não é possível cancelar esta reserva porque a data de check-in já passou.';
         }
     }
 }
@@ -67,9 +70,7 @@ if (isset($_SERVER['HTTP_REFERER'])) {
     header("Location: $urlAnterior");
     exit();
 } else {
-    if(isset($erro)){
-        header("Location: ../paginas/paginaadmin.php?");
-        }
+    header("Location: ../paginas/paginaadmin.php?");
     exit();
 }
 
