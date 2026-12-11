@@ -877,3 +877,27 @@ form[id="filtro2"] input[type="checkbox"] {
         box-sizing: border-box;
     }
 }
+
+a#aba {
+    margin-top: 15px;
+    display: inline-block;
+    padding: 13px 24px;
+    color: #245b91;
+    background: #edf4fc;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 12px 12px 0 0;
+    border-bottom: 3px solid transparent;
+    transition: all 0.25s ease;
+}
+
+a#aba:hover {
+    color: white;
+    background: #008b8b;
+}
+
+a#aba.ativo {
+    color: white;
+    background: #008b8b;
+    border-bottom: 3px solid #006d6d;
+}

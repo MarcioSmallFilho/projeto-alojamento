@@ -61,7 +61,7 @@
             </form>
         </div>';
     }
-    } else {
+    } elseif (isset($_GET['novo']) AND !empty($_GET['novo'])) {
         echo '
         <div class="formulario" id="formulario">
             <h2>Adicionar comodo</h2>

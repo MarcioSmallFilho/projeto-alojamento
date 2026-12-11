@@ -47,8 +47,6 @@
   <a href="index.php">index</a>
   <a href="paginaadmin.php?secao=reservas">Gerir Reservas</a>
   <a href="paginaadmin.php?secao=imagens">Gerir imagens</a>
-  <a href="paginaadmin.php?secao=elfinder">Gerir ElFinder</a>
-  <a href="paginaadmin.php?secao=msg">Gerir Mensagens</a>
   <a href="paginaadmin.php?secao=users">Gerir Utilizadores</a>
    <a href="paginaadmin.php?secao=comodi">Gerir Comodidades</a>
 
@@ -78,9 +76,13 @@
 
       // Define uma secção padrão caso nenhuma seja escolhida
       $secao = '';
+      $subSecao = '';
 
       if (isset($_GET['secao'])) {
           $secao = $_GET['secao'];
+      }
+      if (isset($_GET['subSecao'])){
+        $subSecao = $_GET['subSecao'];
       }
 
       // Mostra o conteúdo consoante a escolha do navbar
@@ -90,25 +92,37 @@
               break;
               
           case 'imagens':
-              require_once('../paginas/guardar-associacao.php') ;
+              echo "<a id='aba' class='".($subSecao == 'imagens' ? 'ativo' : '')."' href='".atualizarURL('subSecao', 'imagens')."'>Gerir imagens</a>
+                    <a id='aba' class='".($subSecao == 'elfinder' ? 'ativo' : '')."' href='".atualizarURL('subSecao', 'elfinder')."'>Gerir elfinder</a>";
+              switch ($subSecao) {
+                case 'imagens': require_once('../paginas/guardar-associacao.php') ; break;
+                case 'elfinder': require_once('../paginas/elFinder.php') ; break;
+                default : require_once('../paginas/guardar-associacao.php') ; break;
+              }
               break;
-              
-          case 'elfinder':
-              require_once('../paginas/elFinder.php') ;
-              break;
-
-          case 'msg': 
-            require_once('../paginas/msg.php') ;
-            require_once('../PHP/avaliacoes.php') ;
-            break;
               
           case 'users':
-            require_once('../PHP/controlar-utilizadores.php');
+            echo "
+                <a id='aba' class='".($subSecao == 'user' ? 'ativo' : '')."' href='".atualizarURL('subSecao', 'user')."'>Gerir utilizadores</a>
+                <a id='aba' class='".($subSecao == 'msg' ? 'ativo' : '')."' href='".atualizarURL('subSecao', 'msg')."'>Gerir mensagens</a>
+                <a id='aba' class='".($subSecao == 'review' ? 'ativo' : '')."' href='".atualizarURL('subSecao', 'review')."'>Gerir avaliações</a>
+            ";
+            switch($subSecao) {
+              case 'user': require_once('../PHP/controlar-utilizadores.php'); break;
+              case 'msg': require_once('../paginas/msg.php'); break;
+              case 'review': require_once('../PHP/avaliacoes.php') ; break;
+              default: require_once('../PHP/controlar-utilizadores.php'); break;
+            }
             break;
           
           case 'comodi':
-            require_once('../PHP/controlar-comodidades.php');
-            require_once('../PHP/controlar-comodos.php') ;
+            echo "<a id='aba' class='".($subSecao == 'comodos' ? 'ativo' : '')."' href='".atualizarURL('subSecao', 'comodos')."'>Gerir Comodos</a>
+                  <a id='aba' class='".($subSecao == 'comodidades' ? 'ativo' : '')."' href='".atualizarURL('subSecao', 'comodidades')."'>Gerir Comodidades</a>";
+            switch($subSecao) {
+              case 'comodos': require_once('../PHP/controlar-comodos.php') ; break;
+              case 'comodidades': require_once('../PHP/controlar-comodidades.php'); break;
+              default: require_once('../PHP/controlar-comodos.php') ; break;
+            }
             break;
 
           default:
