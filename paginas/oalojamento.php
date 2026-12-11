@@ -61,7 +61,7 @@
                     <div class="comodidades">
                         <?php
                             $qt = 0; 
-                            $comodidadesAlojamento = SELECT($pdo, "SELECT * FROM comodidade Where codAlojamento = $codAlojamento AND codComodo is NULL");
+                            $comodidadesAlojamento = SELECT($pdo, "SELECT iconeComodidade, nomeComodidade FROM comodidade Where codAlojamento = $codAlojamento AND codComodo is NULL");
                             foreach($comodidadesAlojamento as $comod){
                                 if($qt <= 8){
                                     echo "<span class='comodidade'><i class='fa-solid fa-{$comod['iconeComodidade']}'></i>{$comod['nomeComodidade']}</span>";

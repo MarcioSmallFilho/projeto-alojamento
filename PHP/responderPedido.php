@@ -25,7 +25,11 @@ if(isset($deQuem)){
 }else{
 
     if($estadoRecebido == 'Inativo'){
-        INSERT($pdo, "UPDATE reserva SET ativo = 0 WHERE codReserva = {$Codigo}; ");
+        if(strtotime($reserva['checkIn']) > strtotime($agora)){
+            $_SESSION['erro'] = 'a reserva não pode ser inativada por ainda não ter acontecido';
+        }else{
+           INSERT($pdo, "UPDATE reserva SET ativo = 0 WHERE codReserva = {$Codigo}; ");
+        }
     }else{
         if (strtotime($reserva['checkIn']) > strtotime($agora)){
             

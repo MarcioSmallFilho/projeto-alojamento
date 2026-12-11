@@ -20,7 +20,7 @@ if (realpath($_SERVER['SCRIPT_FILENAME']) === realpath(__FILE__)) {
         <option value="Recusada">Recusada</option>
         <option value="Bloqueado">Bloqueado</option>
       </select>
-      <label for="nReservas_user">Qualtidade de registos: </label>
+      <label for="nReservas_user">Quantidade de registos: </label>
       <input type="number" name="nReservas" min="1" value="<?= htmlspecialchars($f['nReservas'] ?? '15', ENT_QUOTES, 'UTF-8') ?>">
       <input type="submit" value="Filtrar">
     </form>

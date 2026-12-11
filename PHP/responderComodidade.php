@@ -13,7 +13,7 @@ if(isset($_GET['cod'])){
     $codigo = $_GET['cod'];
 }
 
-if(isset($_GET['quarto'])){
+if(isset($_GET['quarto']) AND !empty($_GET['quarto'])){
     $quarto = $_GET['quarto'];
 }else{
     $quarto = NULL;
@@ -27,18 +27,16 @@ if(isset($_GET['ico'])){
     $icone = $_GET['ico'];
 }
 
-
 if(isset($pedido)){
     if($pedido == 'apagar'){
         INSERT($pdo, "DELETE FROM comodidade WHERE codComodidade = '$codigo'");
     }
 }else{
-    $upd = INSERT($pdo, "INSERT INTO Comodidade(codComodo, iconeComodidade, nomeComodidade) VALUE('$quarto', '$icone', '$conteudo')");
+    $upd = INSERT($pdo, "INSERT INTO Comodidade(iconeComodidade, nomeComodidade, codAlojamento) VALUE(:icone, :conteudo, :codAlojamento)", [':icone' => $icone,':conteudo' => $conteudo,':codAlojamento' => $codAlojamento]);
     if($upd){
         $_SESSION['sucesso'] = 'Comodidade criada com sucesso!';
     }
 }
-
 
 
 if (isset($_SERVER['HTTP_REFERER'])) {
