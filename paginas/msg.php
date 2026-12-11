@@ -33,9 +33,9 @@
     if(!empty($mensagens)){
         foreach($mensagens as $msg){
             if ($msg['ban'] == 1){
-                echo "<div class='msg ban'>(" . $msg['dataEnvio'] . ") ". $msg['nomeUtilizador'] .": ". $msg['mensagem'] . " | <a href='../PHP/responderBan.php?request=0&cod=".$msg['codUtilizador']."'>Desbanir</a> | <a href='paginaadmin.php?secao=msg&msg=RMsg&cod=".$msg['codUtilizador']."&codMsg=".$msg['codMensagem']."'>Responder</a> |</div>";
+                echo "<div class='msg ban'>(" . $msg['dataEnvio'] . ") ". $msg['nomeUtilizador'] .": ". $msg['mensagem'] . " <a href='../PHP/responderBan.php?request=0&cod=".$msg['codUtilizador']."'>Desbanir</a> <a href='paginaadmin.php?secao=msg&msg=RMsg&cod=".$msg['codUtilizador']."&codMsg=".$msg['codMensagem']."'>Responder</a></div>";
             }else{
-                echo "<div class='msg'>(" . $msg['dataEnvio'] . ") ". $msg['nomeUtilizador'] .": ". $msg['mensagem'] . " | <a href='../PHP/responderBan.php?request=1&cod=".$msg['codUtilizador']."'>Banir</a> | <a href='paginaadmin.php?secao=msg&msg=RMsg&cod=".$msg['codUtilizador']."&codMsg=".$msg['codMensagem']."'>Responder</a> |</div>";
+                echo "<div class='msg'>(" . $msg['dataEnvio'] . ") ". $msg['nomeUtilizador'] .": ". $msg['mensagem'] . " <a href='../PHP/responderBan.php?request=1&cod=".$msg['codUtilizador']."'>Banir</a> <a href='paginaadmin.php?secao=msg&msg=RMsg&cod=".$msg['codUtilizador']."&codMsg=".$msg['codMensagem']."'>Responder</a></div>";
             }
         }
     }else{

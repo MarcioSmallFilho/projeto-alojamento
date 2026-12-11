@@ -46,7 +46,7 @@
             if ($avaliacao['ban'] == TRUE) {$classe[] = ' ban';}
             if ($avaliacao['visibilidade'] == FALSE) {$classe[] = ' invisivel'; $texto = 'Tornar Visivel';}
             if (empty($classe)) { $classe[] = '';}
-            echo "<div class='msg $classe[0]'>(" . $avaliacao['codUtilizador'] . ") ". $avaliacao['nomeUtilizador'] .": [". $avaliacao['nota'] . "] \"". $avaliacao['conteudo'] ."\"[".implode('|', $classe)."]| <a href='../PHP/responderAvaliacao.php?cod=".$avaliacao['codAvaliacao']."&vis=".$avaliacao['visibilidade']."'>$texto</a></div>";
+            echo "<div class='msg $classe[0]'>(" . $avaliacao['codUtilizador'] . ") ". $avaliacao['nomeUtilizador'] .": [". $avaliacao['nota'] . "] \"". $avaliacao['conteudo'] ."\" <a href='../PHP/responderAvaliacao.php?cod=".$avaliacao['codAvaliacao']."&vis=".$avaliacao['visibilidade']."'>$texto</a></div>";
         }
     }
     else {
